@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Reveal } from '../app/motion';
+import { PrintArea, printNow } from '../app/print';
 import { Seg, Switch } from '../components/controls';
 import { BlueprintSheet, SHEET, type Layers, type Theme } from '../components/BlueprintSheet';
 import { buildDxf } from '../engineering/dxf';
@@ -258,7 +259,7 @@ export default function Blueprint() {
               <button className="btn btn-sm" onClick={exportSvg}>⭳ {t('blueprint.tools.svg')}</button>
               <button className="btn btn-sm" onClick={exportPng}>⭳ {t('blueprint.tools.png')}</button>
               <button className="btn btn-sm" onClick={exportDxf}>⭳ {t('blueprint.tools.dxf')}</button>
-              <button className="btn btn-sm btn-primary" onClick={() => window.print()}>⎙ {t('blueprint.tools.print')}</button>
+              <button className="btn btn-sm btn-primary" onClick={printNow}>⎙ {t('blueprint.tools.print')}</button>
             </div>
           </aside>
         </div>
@@ -315,10 +316,10 @@ export default function Blueprint() {
         </div>
       </section>
 
-      {/* A full-sheet copy for the printer: hidden on screen, the only thing printed */}
-      <div className="bp-print-only" aria-hidden="true">
+      {/* A full-sheet copy for the printer: rendered under <body>, visible only while printing */}
+      <PrintArea page="a3">
         <BlueprintSheet uid="print" theme="paper" layers={layers} viewBox={`0 0 ${SHEET.w} ${SHEET.h}`} />
-      </div>
+      </PrintArea>
     </>
   );
 }

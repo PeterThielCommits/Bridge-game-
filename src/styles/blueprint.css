@@ -30,11 +30,6 @@
 .bp-read h4 { margin: 14px 0 4px; font-size: 0.95rem; color: var(--text); }
 .bp-read p { margin: 0; font-size: 0.9rem; }
 
-.bp-print-only { display: none; }
 @media print {
-  @page { size: A3 landscape; margin: 0; }
-  body * { visibility: hidden !important; }
-  .bp-print-only, .bp-print-only * { visibility: visible !important; }
-  .bp-print-only { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; background: #fff; z-index: 99999; }
-  .bp-print-only svg { width: 100%; height: 100%; }
+  body.print-mode > .print-a3 svg { display: block; width: 100%; height: auto; }
 }

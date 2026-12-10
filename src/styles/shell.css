@@ -7,7 +7,7 @@
 .logo svg { width: 34px; height: 34px; }
 .logo b { color: var(--accent); }
 .nav { display: flex; gap: 2px; margin-left: auto; align-items: center; }
-.nav a { color: var(--text-dim); font-size: 0.86rem; font-weight: 500; padding: 8px 12px; border-radius: 10px; text-decoration: none !important; transition: color 0.2s, background 0.2s; }
+.nav a { white-space: nowrap; color: var(--text-dim); font-size: 0.86rem; font-weight: 500; padding: 8px 12px; border-radius: 10px; text-decoration: none !important; transition: color 0.2s, background 0.2s; }
 .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
 .nav a[aria-current='page'] { color: var(--text); background: var(--ink-3); }
 .header-tools { display: flex; align-items: center; gap: 10px; }
