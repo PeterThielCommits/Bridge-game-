@@ -11,7 +11,7 @@ export type ClipAxis = 'x' | 'y' | 'z';
 
 const FINISH: Record<Finish, Partial<THREE.MeshPhysicalMaterialParameters> & { lines?: boolean }> = {
   matte: { roughness: 0.9, metalness: 0, clearcoat: 0, envMapIntensity: 0.8 },
-  satin: { roughness: 0.48, metalness: 0, clearcoat: 0.18, clearcoatRoughness: 0.35, envMapIntensity: 1 },
+  satin: { roughness: 0.46, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: 1.35 },
   gloss: { roughness: 0.2, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.3 },
   metal: { roughness: 0.26, metalness: 1, clearcoat: 0.3, clearcoatRoughness: 0.2, envMapIntensity: 1.5 },
   glass: { roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.55, envMapIntensity: 2.2 },
@@ -175,14 +175,15 @@ export function BridgeMesh(props: BridgeMeshProps) {
     const f = FINISH[finish];
     const { lines, ...rest } = f;
     mat.setValues({ roughness: 0.5, metalness: 0, clearcoat: 0, clearcoatRoughness: 0, transparent: false, opacity: 1, envMapIntensity: 1, ...rest });
-    mat.color.set(color);
+    // vertex colours multiply the base colour: painted modes need a white base
+    mat.color.set(paintMode === 'plain' ? color : '#ffffff');
     mat.emissive.set(finish === 'glow' ? color : '#000000');
     mat.emissiveIntensity = finish === 'glow' ? 1.25 : 0;
     mat.depthWrite = finish !== 'glass';
     mat.side = finish === 'glass' ? THREE.DoubleSide : THREE.FrontSide;
     patch.current.uLines.value = lines ? 1 : 0;
     mat.needsUpdate = true;
-  }, [finish, color, mat]);
+  }, [finish, color, paintMode, mat]);
   useEffect(() => {
     mat.clippingPlanes = clipOn ? [plane] : [];
     mat.needsUpdate = true;
@@ -191,7 +192,7 @@ export function BridgeMesh(props: BridgeMeshProps) {
 
   const hue = useRef(0);
   useFrame((_, dt) => {
-    if (!hueCycle) return;
+    if (!hueCycle || paintMode !== 'plain') return;
     hue.current = (hue.current + dt * 0.12) % 1;
     mat.color.setHSL(hue.current, 0.85, 0.5);
     if (finish === 'glow') mat.emissive.copy(mat.color);

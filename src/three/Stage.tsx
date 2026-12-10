@@ -1,7 +1,8 @@
-import { useEffect, type MutableRefObject, type ReactNode } from 'react';
-import { Canvas, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef, type MutableRefObject, type ReactNode } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
+import { prefersReducedMotion } from './webgl';
 
 export type EnvId = 'studio' | 'sunset' | 'neon' | 'day' | 'night';
 
@@ -58,24 +59,88 @@ function EnvLights({ id }: { id: EnvId }) {
   }
 }
 
+export type CamPreset = 'iso' | 'front' | 'top' | 'end';
+
+const CAM: Record<CamPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
+  iso: { pos: [3.0, 1.55, 3.9], target: [0, 0.2, 0] },
+  front: { pos: [0, 0.28, 4.4], target: [0, 0.22, 0] },
+  top: { pos: [0, 4.6, 0.02], target: [0, 0.2, 0] },
+  end: { pos: [4.2, 0.4, 0], target: [0, 0.22, 0] },
+};
+
 export interface StageApi {
+  /** PNG data URL of the current frame */
   shot: () => string;
+  /** fly the camera to a preset (jumps when reduced motion is requested) */
+  view: (p: CamPreset) => void;
 }
 
 function Probe({ api }: { api: MutableRefObject<StageApi | null> }) {
-  const { gl, scene, camera } = useThree();
+  const { gl, scene, camera, get } = useThree();
+  const goal = useRef<{ pos: THREE.Vector3; target: THREE.Vector3 } | null>(null);
   useEffect(() => {
     api.current = {
       shot: () => {
         gl.render(scene, camera);
         return gl.domElement.toDataURL('image/png');
       },
+      view: (p) => {
+        const c = CAM[p];
+        const g = { pos: new THREE.Vector3(...c.pos), target: new THREE.Vector3(...c.target) };
+        const ctl = get().controls as unknown as { target: THREE.Vector3; update: () => void } | null;
+        if (prefersReducedMotion() || !ctl) {
+          camera.position.copy(g.pos);
+          if (ctl) {
+            ctl.target.copy(g.target);
+            ctl.update();
+          }
+          return;
+        }
+        goal.current = g;
+      },
     };
     return () => {
       api.current = null;
     };
-  }, [api, gl, scene, camera]);
+  }, [api, gl, scene, camera, get]);
+  useFrame((_, dt) => {
+    const g = goal.current;
+    if (!g) return;
+    const ctl = get().controls as unknown as { target: THREE.Vector3; update: () => void } | null;
+    const k = 1 - Math.exp(-dt * 6);
+    camera.position.lerp(g.pos, k);
+    ctl?.target.lerp(g.target, k);
+    ctl?.update();
+    if (camera.position.distanceTo(g.pos) < 0.004) goal.current = null;
+  });
   return null;
+}
+
+/** Soft round pedestal: lit in the middle, fading into the background at the rim. */
+function FloorMaterial({ color }: { color: string }) {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { uColor: { value: new THREE.Color(color) } },
+        vertexShader: 'varying vec2 vP; void main(){ vP = position.xy / 3.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: `uniform vec3 uColor; varying vec2 vP;
+void main() {
+  float r = length(vP);
+  float a = 1.0 - smoothstep(0.55, 1.0, r);
+  vec3 c = uColor * (1.0 + 2.2 * (1.0 - smoothstep(0.0, 0.8, r))) + 0.012;
+  gl_FragColor = vec4(c, a);
+  #include <colorspace_fragment>
+}`,
+      }),
+    [], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  useEffect(() => {
+    mat.uniforms.uColor.value.set(color);
+  }, [mat, color]);
+  useEffect(() => () => mat.dispose(), [mat]);
+  return <primitive object={mat} attach="material" />;
 }
 
 export interface StageProps {
@@ -104,7 +169,7 @@ export function Stage(p: StageProps) {
       <Canvas
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping, preserveDrawingBuffer: false }}
-        camera={{ position: p.camera ?? [2.6, 1.35, 3.3], fov: p.fov ?? 32, near: 0.05, far: 80 }}
+        camera={{ position: p.camera ?? [3.0, 1.55, 3.9], fov: p.fov ?? 32, near: 0.05, far: 80 }}
         onCreated={({ gl }) => {
           gl.localClippingEnabled = true;
           gl.toneMappingExposure = env === 'day' ? 0.95 : 1.05;
@@ -118,12 +183,12 @@ export function Stage(p: StageProps) {
         {p.floor !== false && (
           <group>
             <mesh rotation-x={-Math.PI / 2} position-y={-0.004}>
-              <circleGeometry args={[3.4, 96]} />
-              <meshStandardMaterial color={cfg.floor} roughness={0.38} metalness={0.5} envMapIntensity={0.6} />
+              <circleGeometry args={[3, 96]} />
+              <FloorMaterial color={cfg.floor} />
             </mesh>
             <mesh rotation-x={-Math.PI / 2} position-y={0.0}>
-              <ringGeometry args={[3.36, 3.4, 128]} />
-              <meshBasicMaterial color={cfg.ring} />
+              <ringGeometry args={[1.74, 1.76, 128]} />
+              <meshBasicMaterial color={cfg.ring} transparent opacity={0.7} />
             </mesh>
             <ContactShadows position={[0, 0.001, 0]} opacity={env === 'day' ? 0.35 : 0.7} scale={9} blur={2.6} far={1.4} resolution={512} />
           </group>
@@ -136,7 +201,7 @@ export function Stage(p: StageProps) {
             dampingFactor={0.08}
             enablePan={p.pan ?? false}
             minDistance={p.minDistance ?? 0.9}
-            maxDistance={p.maxDistance ?? 9}
+            maxDistance={p.maxDistance ?? 10}
             maxPolarAngle={Math.PI / 2 - 0.03}
             autoRotate={p.autoRotate}
             autoRotateSpeed={0.9}

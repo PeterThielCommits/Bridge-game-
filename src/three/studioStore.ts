@@ -51,7 +51,7 @@ const initial = {
   bracing: false,
   loadKg: 0,
   loadX: 125,
-  exaggeration: 25,
+  exaggeration: 8,
   buckle: 0,
   printOn: false,
   printProgress: 1,
