@@ -1,0 +1,8 @@
+numpy>=2.0
+trimesh>=4.4
+scipy>=1.13
+shapely>=2.0
+scikit-image>=0.24
+fast-simplification>=0.1.7
+rtree>=1.2
+Pillow>=10
