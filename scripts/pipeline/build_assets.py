@@ -245,6 +245,18 @@ def section_paths(mesh, axis, value):
     return dict(d=d, w=float(hi[0] - lo[0]), h=float(hi[1] - lo[1]), x0=float(lo[0]), y0=float(lo[1]), axis="xyz"[axis], at=value)
 
 
+def area_by_z(mesh, step=1.0):
+    """cross-section area (mm2) of horizontal slices — used by the print simulation to accumulate mass"""
+    out = []
+    for z in np.arange(step / 2, mesh.bounds[1][2], step):
+        s = mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+        if s is None:
+            out.append(0.0); continue
+        p2, _ = s.to_2D()
+        out.append(float(sum(p.area for p in p2.polygons_full)))
+    return out
+
+
 # ---------------------------------------------------------------- main
 def main(stl, out_dir):
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
@@ -273,6 +285,7 @@ def main(stl, out_dir):
         members=[dict(id=i, kind=m[0], a=list(m[1]), b=list(m[2])) for i, m in enumerate(members)],
         cross_members=clusters,
         part_classes=PART_CLASSES,
+        area_by_z_mm=area_by_z(mesh),
         sections_mm=dict(top_chord=[4.4, 4.4], bottom_chord=[4.4, 3.6], diagonal=[3.46, 4.4]),
         scene=dict(scale=SCALE, centre_x_mm=CX, mapping="three=(x-125, z, -y)*0.01"),
     )
