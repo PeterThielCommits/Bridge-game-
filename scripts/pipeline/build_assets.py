@@ -264,7 +264,7 @@ def main(stl, out_dir):
     assert mesh.is_watertight, "STL must be watertight"
     clusters = find_cross_clusters(mesh.vertices)
     cross_x = [c["x"] for c in clusters]
-    rib_x = [c["x"] for c in clusters if c["zmax"] > 8]
+    rib_x = [c["x"] for c in clusters if 8 < c["zmax"] < 30]  # ribs (z up to 12–20 mm); top beams reach 44 mm, end beams 6 mm
     print("cross-member clusters:", [(round(c["x"], 1), round(c["zmin"], 1), round(c["zmax"], 1)) for c in clusters])
     n, t = export_mesh(mesh, out / "bridge.raw.glb", cross_x, rib_x)
     print(f"full: {n} verts, {t} tris")
