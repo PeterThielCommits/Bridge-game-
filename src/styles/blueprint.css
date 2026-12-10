@@ -17,11 +17,12 @@
 .bp-blueprint { background: #0a2f5c; }
 .bp-svg { display: block; width: 100%; height: 100%; }
 .bp-hint { margin: 10px 4px 0; text-align: center; }
-.bp-side { display: grid; gap: 14px; position: sticky; top: calc(var(--header-h) + 18px); }
+.bp-side { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 14px; position: sticky; top: calc(var(--header-h) + 18px); }
 @media (max-width: 1000px) { .bp-side { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 .bp-gap { margin-top: 14px; }
 .bp-side .switch { padding: 6px 0; }
-.bp-exports { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bp-exports { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.bp-exports .btn { min-width: 0; padding-inline: 10px; }
 .bp-exports .btn { justify-content: center; }
 .bp-cap { caption-side: top; text-align: left; padding: 14px 12px 8px; font: 600 0.72rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-mute); }
 .bp-info table td:nth-child(2) { white-space: nowrap; }

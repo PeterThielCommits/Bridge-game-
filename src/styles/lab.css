@@ -1,7 +1,7 @@
 .chain-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 20px; }
 .chain-inputs { position: sticky; top: calc(var(--header-h) + 18px); }
-@media (max-width: 900px) { .chain-layout { grid-template-columns: 1fr; } .chain-inputs { position: static; } }
-.chain-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: step; }
+@media (max-width: 900px) { .chain-layout { grid-template-columns: minmax(0, 1fr); } .chain-inputs { position: static; } }
+.chain-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; counter-reset: step; }
 .chain-step { padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-l); background: linear-gradient(180deg, var(--ink-2), var(--ink-1)); }
 .chain-step header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
 .chain-step h3 { margin: 0; }

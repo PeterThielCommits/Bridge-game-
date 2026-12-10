@@ -1,5 +1,5 @@
 .mat-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
-@media (max-width: 1100px) { .mat-layout { grid-template-columns: 1fr; } .mat-side { order: -1; } }
+@media (max-width: 1100px) { .mat-layout { grid-template-columns: minmax(0, 1fr); } .mat-side { order: -1; } }
 .mat-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 28px; align-items: start; margin-bottom: 18px; }
 .mat-controls .field { margin-bottom: 4px; }
 .mat-switch { padding-top: 24px; }
