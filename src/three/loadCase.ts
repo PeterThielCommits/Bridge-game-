@@ -1,6 +1,6 @@
 import { solveBridge, type TrussResult } from '../engineering/truss';
 import { ladder, positionFactor, kgToN, type Ladder } from '../engineering/capacity';
-import { getMaterial } from '../engineering/materials';
+import { getMaterial, thermalRetention } from '../engineering/materials';
 
 /** Peak local stress / nominal member stress: FEA peak 32 MPa vs pin-jointed 22.4 MPa at 500 N. */
 export const KT = 1.43;
@@ -17,6 +17,8 @@ export interface LoadCaseInput {
   material?: string;
   /** share of the load carried by the more loaded truss (0.5 = on the centre line, 1 = on an edge) */
   share?: number;
+  /** service temperature, °C (default 20) */
+  tempC?: number;
   /** all dimensions scaled by s (area ∝ s²) — only the stiffness part is used here */
   areaScale?: number;
 }
@@ -48,9 +50,10 @@ export const smoothstep = (a: number, b: number, x: number) => {
 export function loadCase(o: LoadCaseInput): LoadCase {
   const m = getMaterial(o.material ?? 'petg');
   const share = o.share ?? 0.5;
-  const E = m.E * 1000 * (m.fdm ? PRINT_E_FACTOR : 1);
+  const heat = Math.max(0.05, thermalRetention(o.tempC ?? 20, m) / thermalRetention(20, m));
+  const E = m.E * 1000 * (m.fdm ? PRINT_E_FACTOR : 1) * Math.min(1, heat);
   const res = solveBridge(kgToN(Math.max(o.kg, 1e-6)), o.xMm, E, share, o.areaScale ?? 1);
-  const base = ladder(m, { bracing: o.bracing });
+  const base = ladder(m, { bracing: o.bracing, tempC: o.tempC });
   const pf = positionFactor(o.xMm, share);
   const cap: Ladder = { linear: base.linear * pf, fail: base.fail * pf, short: base.short * pf, long: base.long * pf };
   let maxDeflMm = 0;

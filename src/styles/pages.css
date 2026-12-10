@@ -5,6 +5,8 @@
 .section-head h2 { margin-top: 10px; }
 .section-head p { font-size: 1.06rem; }
 .grid { display: grid; gap: clamp(14px, 2vw, 24px); }
+.grid > * { display: flex; flex-direction: column; min-width: 0; }
+.grid > * > .card { flex: 1; }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -20,6 +20,8 @@
 .scroll-hint { margin-top: 40px; font: 500 0.78rem var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; animation: nudge 2.4s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(6px); } }
 .step-dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 20; display: grid; gap: 10px; }
+.step-dots { transition: opacity 0.3s; }
+.step-dots.hidden { opacity: 0; pointer-events: none; }
 .step-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; transition: transform 0.25s, background 0.25s; }
 .step-dots button[aria-current='true'] { background: var(--accent); border-color: var(--accent); transform: scale(1.5); }
 .step-dots button:hover { background: var(--blue); }

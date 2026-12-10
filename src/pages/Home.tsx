@@ -125,6 +125,8 @@ const ICONS: Record<string, string> = { studio: '◈', lab: '∑', materials: '�
 export default function Home() {
   const { t, n } = useT();
   const [active, setActive] = useState(0);
+  const [inStory, setInStory] = useState(true);
+  const storyRef = useRef<HTMLDivElement>(null);
   const refs = useRef<Array<HTMLElement | null>>([]);
   const webgl = useMemo(hasWebGL, []);
   const cap = FEA.plain;
@@ -135,19 +137,21 @@ export default function Home() {
       { rootMargin: '-45% 0px -45% 0px' },
     );
     refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    const io2 = new IntersectionObserver(([e]) => setInStory(e.isIntersecting), { rootMargin: '0px 0px -40% 0px' });
+    if (storyRef.current) io2.observe(storyRef.current);
+    return () => (io.disconnect(), io2.disconnect());
   }, []);
 
   const labels = [t('home.steps0'), ...(['s1', 's2', 's3', 's4'] as const).map((k) => t(`home.steps.${k}.h`))];
 
   return (
     <>
-      <div className="scrolly">
+      <div className="scrolly" ref={storyRef}>
         <div className="scrolly-stage" aria-hidden="true">
           {webgl ? <HomeScene stepIndex={active} /> : <img className="scrolly-fallback" src={`${base}media/photo-printed-truss.webp`} alt="" />}
         </div>
 
-        <nav className="step-dots" aria-label={t('home.more')}>
+        <nav className={`step-dots ${inStory ? '' : 'hidden'}`} aria-label={t('home.more')}>
           {labels.map((l, i) => (
             <button key={i} aria-label={l} aria-current={active === i} onClick={() => refs.current[i]?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' })} />
           ))}
