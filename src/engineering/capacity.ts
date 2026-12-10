@@ -42,6 +42,10 @@ export function ladder(material: Material | string, opts: LadderOptions = {}): L
   const braced = !!opts.bracing;
   const base = braced ? FEA.braced : FEA.plain;
   const heat = thermalRetention(opts.tempC ?? 20, m) / thermalRetention(20, m);
+  if (m.id === PETG.id) {
+    // the printed material itself: the FEA numbers as supplied (only temperature scales them)
+    return { linear: base.linear * heat, fail: base.fail * heat, short: base.short * heat, long: base.long * heat };
+  }
   const linear = base.linear * (m.E / PETG.E) * heat;
   const strength = P_STR_PETG * (m.sigma / PETG.sigma) * heat;
   const fail = Math.min(FEA.imperfectionKnockdown * linear, strength);
