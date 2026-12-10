@@ -118,14 +118,14 @@ export interface DeformOpts {
   explode?: number;
 }
 
-/** [dx, dy, dz] per part class when fully exploded (scene units; Y up, Z across the width) */
+/** [dx, dy, dz] per part class when fully exploded (scene units; Y up, Z across the width). Everything lifts clear of the floor. */
 const EXPLODE: Array<[number, number, number]> = [
-  [0, 0.16, 0.12], // top chord
-  [0, -0.1, 0.12], // bottom chord
-  [0, 0.03, 0.34], // diagonals
-  [0, 0.3, 0], // top beams
-  [0, -0.2, 0], // bottom beams
-  [0, -0.32, 0], // load rib
+  [0, 0.4, 0.14], // top chord
+  [0, 0.07, 0.14], // bottom chord
+  [0, 0.2, 0.36], // diagonals
+  [0, 0.52, 0], // top beams
+  [0, 0.0, 0], // bottom (end) beams
+  [0, 0.12, 0], // load ribs
 ];
 
 export function deform(d: BridgeData, out: Float32Array, o: DeformOpts) {
@@ -182,4 +182,22 @@ export function deform(d: BridgeData, out: Float32Array, o: DeformOpts) {
     out[i3 + 1] = y;
     out[i3 + 2] = z;
   }
+}
+
+const splitCache = new WeakMap<BridgeData, THREE.BufferAttribute>();
+
+/** Index buffer without triangles that join different part classes (they would stretch across the gap in an exploded view). */
+export function getSplitIndex(d: BridgeData): THREE.BufferAttribute {
+  let a = splitCache.get(d);
+  if (!a) {
+    const src = d.geometry.index!.array as ArrayLike<number>;
+    const keep: number[] = [];
+    for (let i = 0; i < src.length; i += 3) {
+      const c = d.cls[src[i]];
+      if (c === d.cls[src[i + 1]] && c === d.cls[src[i + 2]]) keep.push(src[i], src[i + 1], src[i + 2]);
+    }
+    a = new THREE.BufferAttribute(new Uint32Array(keep), 1);
+    splitCache.set(d, a);
+  }
+  return a;
 }

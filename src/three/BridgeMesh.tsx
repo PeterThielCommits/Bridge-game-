@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { deform, SCALE, type BridgeData, type DeformOpts } from './bridgeData';
+import { deform, getSplitIndex, SCALE, type BridgeData, type DeformOpts } from './bridgeData';
 import { paint, type PaintMode } from './paint';
 import { GEO } from '../engineering/geometry';
 
@@ -103,6 +103,10 @@ function useDeformedGeometry(data: BridgeData, opts: DeformOpts, paintMode: Pain
     else (p.array as Float32Array).set(data.rest);
     p.needsUpdate = true;
   }, [geom, data, opts.u, opts.exaggeration, opts.buckle, opts.explode]); // eslint-disable-line react-hooks/exhaustive-deps
+  const exploded = (opts.explode ?? 0) > 0.001;
+  useLayoutEffect(() => {
+    geom.setIndex(exploded ? getSplitIndex(data) : data.geometry.index);
+  }, [geom, data, exploded]);
   useLayoutEffect(() => {
     paint(data, geom.getAttribute('color') as THREE.BufferAttribute, { mode: paintMode, partColors, util });
   }, [geom, data, paintMode, partColors, util]);
@@ -140,6 +144,7 @@ function Bracing() {
 export function BridgeMesh(props: BridgeMeshProps) {
   const { data, lod, color = '#0b0c0f', finish = 'satin', view = 'solid', paintMode = 'plain', partColors, util, clip, printY, hueCycle, bracing } = props;
   const dOpts = props.deform ?? {};
+  const explodedView = (dOpts.explode ?? 0) > 0.001;
   const wireData = lod ?? data;
   const geom = useDeformedGeometry(data, dOpts, paintMode, partColors, util);
   const wireGeom = useDeformedGeometry(wireData, dOpts, 'plain');
@@ -180,10 +185,10 @@ export function BridgeMesh(props: BridgeMeshProps) {
     mat.emissive.set(finish === 'glow' ? color : '#000000');
     mat.emissiveIntensity = finish === 'glow' ? 1.25 : 0;
     mat.depthWrite = finish !== 'glass';
-    mat.side = finish === 'glass' ? THREE.DoubleSide : THREE.FrontSide;
+    mat.side = finish === 'glass' || explodedView ? THREE.DoubleSide : THREE.FrontSide;
     patch.current.uLines.value = lines ? 1 : 0;
     mat.needsUpdate = true;
-  }, [finish, color, paintMode, mat]);
+  }, [finish, color, paintMode, explodedView, mat]);
   useEffect(() => {
     mat.clippingPlanes = clipOn ? [plane] : [];
     mat.needsUpdate = true;

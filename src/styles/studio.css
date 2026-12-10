@@ -7,13 +7,8 @@
 .cam-row .btn:hover { background: var(--ink-4); }
 .studio-hint { font-size: 0.74rem; margin: 0; max-width: 260px; }
 @media (max-width: 900px) { .studio-hint { display: none; } }
-.dim-tag { font: 600 0.7rem/1 var(--font-mono); color: #06121a; background: var(--blue); padding: 3px 6px; border-radius: 5px; white-space: nowrap; pointer-events: none; }
-.dim-tag-load { background: var(--accent); color: #1a0d00; font-size: 0.78rem; }
 .inline-field { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.84rem; color: var(--text-dim); }
 .part-grid { display: grid; gap: 8px; margin-top: 8px; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.small { font-size: 0.78rem; margin: 0; }
-.field-label { color: var(--text-dim); font-size: 0.82rem; }
 
 /* capacity meter: green up to "safe", amber up to "failure", red beyond */
 .meter { margin: 6px 0 22px; }

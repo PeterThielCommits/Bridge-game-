@@ -1,0 +1,2 @@
+.dim-tag { font: 600 0.7rem/1 var(--font-mono); color: #06121a; background: var(--blue); padding: 3px 6px; border-radius: 5px; white-space: nowrap; pointer-events: none; }
+.dim-tag-load { background: var(--accent); color: #1a0d00; font-size: 0.78rem; }

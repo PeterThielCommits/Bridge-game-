@@ -149,6 +149,8 @@ export interface StageProps {
   controls?: boolean;
   autoRotate?: boolean;
   pan?: boolean;
+  /** allow wheel / pinch zoom (off on scrolling pages so the wheel keeps scrolling) */
+  zoom?: boolean;
   floor?: boolean;
   camera?: [number, number, number];
   target?: [number, number, number];
@@ -200,6 +202,7 @@ export function Stage(p: StageProps) {
             enableDamping
             dampingFactor={0.08}
             enablePan={p.pan ?? false}
+            enableZoom={p.zoom ?? true}
             minDistance={p.minDistance ?? 0.9}
             maxDistance={p.maxDistance ?? 10}
             maxPolarAngle={Math.PI / 2 - 0.03}

@@ -59,6 +59,9 @@ a.card:hover, .card.hover:hover { transform: translateY(-4px); border-color: var
 @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 figure { margin: 0; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.small { font-size: 0.78rem; margin: 0; }
+.field-label { color: var(--text-dim); font-size: 0.82rem; }
 figcaption { color: var(--text-mute); font-size: 0.86rem; margin-top: 10px; }
 .shot { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--ink-2); }
 .shot img, .shot video { display: block; width: 100%; height: auto; }
