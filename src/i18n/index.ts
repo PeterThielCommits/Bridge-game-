@@ -23,7 +23,11 @@ const modules = import.meta.glob('./ns/*.ts', { eager: true }) as Record<string,
 export const DICT: Record<Lang, Record<string, Tree>> = { ru: {}, en: {}, kk: {} };
 for (const [file, mod] of Object.entries(modules)) {
   const name = file.replace('./ns/', '').replace('.ts', '');
-  for (const l of ['ru', 'en', 'kk'] as Lang[]) DICT[l][name] = mod.default[l];
+  for (const l of ['ru', 'en', 'kk'] as Lang[]) {
+    DICT[l][name] = mod.default[l];
+    // the shared "common" namespace is addressable without prefix: t('nav.home'), t('unit.kg')
+    if (name === 'common') Object.assign(DICT[l], mod.default[l]);
+  }
 }
 
 function lookup(lang: Lang, path: string): string | string[] | undefined {
