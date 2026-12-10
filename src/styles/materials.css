@@ -1,0 +1,14 @@
+.mat-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+@media (max-width: 1100px) { .mat-layout { grid-template-columns: 1fr; } .mat-side { order: -1; } }
+.mat-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 28px; align-items: start; margin-bottom: 18px; }
+.mat-controls .field { margin-bottom: 4px; }
+.mat-switch { padding-top: 24px; }
+.mat-table td, .mat-table th { white-space: nowrap; padding-inline: 10px; }
+.mat-table tbody tr { cursor: pointer; }
+.mat-table tr.sel td { background: var(--accent-soft); color: var(--text); }
+.mat-name { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; color: inherit; font: 600 0.9rem var(--font-body); cursor: pointer; padding: 0; }
+.mat-name i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); }
+.cap-cell { min-width: 140px; display: grid; gap: 5px; }
+.mat-side { position: sticky; top: calc(var(--header-h) + 18px); display: grid; gap: 14px; }
+.mat-preview { position: relative; height: 260px; border-radius: var(--radius-l); overflow: hidden; border: 1px solid var(--line); background: var(--ink-1); }
+.mat-stage { border-radius: inherit; }
