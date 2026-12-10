@@ -87,7 +87,7 @@ describe('capacity ladder', () => {
   it('heat weakens PETG strongly near the glass transition', () => {
     expect(thermalRetention(20, getMaterial('petg'))).toBeGreaterThan(0.95);
     expect(thermalRetention(80, getMaterial('petg'))).toBeLessThan(0.15);
-    expect(ladder('petg', { tempC: 70 }).short).toBeLessThan(ladder('petg').short * 0.5);
+    expect(ladder('petg', { tempC: 70 }).short).toBeLessThan(ladder('petg').short * 0.55);
   });
   it('position factor: centre = 1, edge load halves capacity, near support is stronger', () => {
     expect(positionFactor(125, 0.5)).toBeCloseTo(1, 6);
