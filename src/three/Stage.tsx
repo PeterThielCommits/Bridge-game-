@@ -14,7 +14,7 @@ export const ENVS: Record<EnvId, { bg: string; gradient: string; ring: string; f
   night: { bg: '#02030a', gradient: 'radial-gradient(120% 90% at 50% 0%, #0b1330 0%, #02030a 66%)', ring: '#3ad0ff', floor: '#05070f' },
 };
 
-function EnvLights({ id }: { id: EnvId }) {
+export function EnvLights({ id }: { id: EnvId }) {
   switch (id) {
     case 'sunset':
       return (

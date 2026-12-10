@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { deform, getSplitIndex, SCALE, type BridgeData, type DeformOpts } from './bridgeData';
+import { deform, getHalfIndex, getSplitIndex, SCALE, type BridgeData, type DeformOpts } from './bridgeData';
 import { paint, type PaintMode } from './paint';
 import { GEO } from '../engineering/geometry';
 
@@ -36,6 +36,8 @@ export interface BridgeMeshProps {
   hueCycle?: boolean;
   /** extra top-plane bracing as in the FEA study */
   bracing?: boolean;
+  /** render only one side of the fracture line (collapse animation) */
+  half?: 'left' | 'right';
 }
 
 interface Patch {
@@ -84,7 +86,9 @@ void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(nor
 const XRAY_FS = `uniform vec3 uColor; varying vec3 vN; varying vec3 vV;
 void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.0); gl_FragColor = vec4(uColor * (0.25 + 1.7 * f), 0.05 + 0.8 * f); }`;
 
-function useDeformedGeometry(data: BridgeData, opts: DeformOpts, paintMode: PaintMode, partColors?: string[], util?: number[]) {
+const NO_DEFORM: DeformOpts = {};
+
+function useDeformedGeometry(data: BridgeData, opts: DeformOpts, paintMode: PaintMode, partColors?: string[], util?: number[], half?: 'left' | 'right') {
   const geom = useMemo(() => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(data.rest.slice(), 3).setUsage(THREE.DynamicDrawUsage));
@@ -105,8 +109,8 @@ function useDeformedGeometry(data: BridgeData, opts: DeformOpts, paintMode: Pain
   }, [geom, data, opts.u, opts.exaggeration, opts.buckle, opts.explode]); // eslint-disable-line react-hooks/exhaustive-deps
   const exploded = (opts.explode ?? 0) > 0.001;
   useLayoutEffect(() => {
-    geom.setIndex(exploded ? getSplitIndex(data) : data.geometry.index);
-  }, [geom, data, exploded]);
+    geom.setIndex(half ? getHalfIndex(data, half) : exploded ? getSplitIndex(data) : data.geometry.index);
+  }, [geom, data, exploded, half]);
   useLayoutEffect(() => {
     paint(data, geom.getAttribute('color') as THREE.BufferAttribute, { mode: paintMode, partColors, util });
   }, [geom, data, paintMode, partColors, util]);
@@ -146,12 +150,14 @@ export function BridgeMesh(props: BridgeMeshProps) {
   const dOpts = props.deform ?? {};
   const explodedView = (dOpts.explode ?? 0) > 0.001;
   const wireData = lod ?? data;
-  const geom = useDeformedGeometry(data, dOpts, paintMode, partColors, util);
-  const wireGeom = useDeformedGeometry(wireData, dOpts, 'plain');
+  const geom = useDeformedGeometry(data, dOpts, paintMode, partColors, paintMode === 'stress' ? util : undefined, props.half);
+  // the low-poly copy is only drawn in wire / x-ray / blueprint views: do not deform it while the solid view is shown
+  const wireGeom = useDeformedGeometry(wireData, view === 'solid' ? NO_DEFORM : dOpts, 'plain');
   const patch = useRef<Patch>({ uHotY: { value: 0 }, uLayer: { value: 0.002 }, uLines: { value: 0 } });
   const mat = useMemo(() => makeMaterial(patch.current), []);
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), 10), []);
-  const edges = useMemo(() => new THREE.EdgesGeometry(wireData.geometry, 26), [wireData]);
+  const isBlueprint = view === 'blueprint';
+  const edges = useMemo(() => (isBlueprint ? new THREE.EdgesGeometry(wireData.geometry, 26) : null), [wireData, isBlueprint]);
   const xrayMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -227,9 +233,11 @@ export function BridgeMesh(props: BridgeMeshProps) {
           <mesh geometry={wireGeom} frustumCulled={false}>
             <meshBasicMaterial color="#0a2236" polygonOffset polygonOffsetFactor={1} polygonOffsetUnits={1} />
           </mesh>
-          <lineSegments geometry={edges}>
-            <lineBasicMaterial color="#3ad0ff" />
-          </lineSegments>
+          {edges && (
+            <lineSegments geometry={edges}>
+              <lineBasicMaterial color="#3ad0ff" />
+            </lineSegments>
+          )}
         </>
       )}
       {bracing && <Bracing />}

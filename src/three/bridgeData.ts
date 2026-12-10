@@ -201,3 +201,23 @@ export function getSplitIndex(d: BridgeData): THREE.BufferAttribute {
   }
   return a;
 }
+
+const halfCache = new Map<string, THREE.BufferAttribute>();
+
+/** Triangles on one side of the fracture line x = `at` (scene units), for the collapse animation. */
+export function getHalfIndex(d: BridgeData, side: 'left' | 'right', at = 0.1): THREE.BufferAttribute {
+  const key = `${side}@${at}`;
+  let byData = halfCache.get(key + String(d.count));
+  if (!byData) {
+    const src = d.geometry.index!.array as ArrayLike<number>;
+    const keep: number[] = [];
+    const r = d.rest;
+    for (let i = 0; i < src.length; i += 3) {
+      const cx = (r[3 * src[i]] + r[3 * src[i + 1]] + r[3 * src[i + 2]]) / 3;
+      if ((cx < at) === (side === 'left')) keep.push(src[i], src[i + 1], src[i + 2]);
+    }
+    byData = new THREE.BufferAttribute(new Uint32Array(keep), 1);
+    halfCache.set(key + String(d.count), byData);
+  }
+  return byData;
+}
