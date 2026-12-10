@@ -1,0 +1,85 @@
+/* TRUSS·50 — design tokens & base. Direction: "night workshop + blueprint". */
+:root {
+  --ink-0: #05070a;
+  --ink-1: #080b11;
+  --ink-2: #0d121a;
+  --ink-3: #141b27;
+  --ink-4: #1d2736;
+  --line: rgba(150, 185, 235, 0.13);
+  --line-strong: rgba(150, 185, 235, 0.28);
+  --text: #e9eef6;
+  --text-dim: #a2afc3;
+  --text-mute: #6c7a90;
+  --accent: #ff7a1a;
+  --accent-hot: #ffa152;
+  --accent-soft: rgba(255, 122, 26, 0.14);
+  --blue: #3ad0ff;
+  --blue-soft: rgba(58, 208, 255, 0.12);
+  --ok: #4ade80;
+  --warn: #ffd23f;
+  --danger: #ff4d5e;
+  --radius-s: 8px;
+  --radius: 14px;
+  --radius-l: 22px;
+  --shadow: 0 18px 60px -20px rgba(0, 0, 0, 0.8);
+  --font-display: 'Unbounded Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --header-h: 64px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ink-0);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; margin: 0 0 0.5em; letter-spacing: -0.01em; font-weight: 700; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 4.4rem); }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2.4rem); }
+h3 { font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
+p { margin: 0 0 1em; color: var(--text-dim); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, svg, video, canvas { max-width: 100%; }
+code, kbd, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+kbd { background: var(--ink-3); border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; }
+::selection { background: var(--accent); color: #000; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--ink-4); border-radius: 10px; border: 2px solid var(--ink-0); }
+
+.blueprint-bg {
+  background-image:
+    linear-gradient(rgba(58, 208, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 208, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(58, 208, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 208, 255, 0.025) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.container { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+.dim { color: var(--text-dim); }
+.mute { color: var(--text-mute); }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
