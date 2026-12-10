@@ -18,7 +18,7 @@ export default ns(
       fea: 'из FEA', estimate: 'оценка модели', measured: 'измерено', video: 'из видео класса', model: 'по модели',
       skip: 'К содержимому',
     },
-    unit: { kg: 'кг', g: 'г', mm: 'мм', cm3: 'см³', mpa: 'МПа', gpa: 'ГПа', n: 'Н', c: '°C', h: 'ч', s: 'с', m: 'м' },
+    unit: { kg: 'кг', g: 'г', mm: 'мм', cm3: 'см³', mpa: 'МПа', gpa: 'ГПа', n: 'Н', c: '°C', h: 'ч', s: 'с', m: 'м', t: 'т' },
     footer: {
       line: 'Интерактивная лаборатория вокруг реального моста-фермы из PETG: 270 × 54 × 44 мм, 50 г.',
       files: 'Файлы модели',
@@ -44,7 +44,7 @@ export default ns(
       fea: 'from FEA', estimate: 'model estimate', measured: 'measured', video: 'from the class video', model: 'by the model',
       skip: 'Skip to content',
     },
-    unit: { kg: 'kg', g: 'g', mm: 'mm', cm3: 'cm³', mpa: 'MPa', gpa: 'GPa', n: 'N', c: '°C', h: 'h', s: 's', m: 'm' },
+    unit: { kg: 'kg', g: 'g', mm: 'mm', cm3: 'cm³', mpa: 'MPa', gpa: 'GPa', n: 'N', c: '°C', h: 'h', s: 's', m: 'm', t: 't' },
     footer: {
       line: 'An interactive lab around a real PETG truss bridge: 270 × 54 × 44 mm, 50 g.',
       files: 'Model files',
@@ -70,7 +70,7 @@ export default ns(
       fea: 'FEA бойынша', estimate: 'модель бағасы', measured: 'өлшенген', video: 'сынып бейнесінен', model: 'модель бойынша',
       skip: 'Мазмұнға өту',
     },
-    unit: { kg: 'кг', g: 'г', mm: 'мм', cm3: 'см³', mpa: 'МПа', gpa: 'ГПа', n: 'Н', c: '°C', h: 'сағ', s: 'с', m: 'м' },
+    unit: { kg: 'кг', g: 'г', mm: 'мм', cm3: 'см³', mpa: 'МПа', gpa: 'ГПа', n: 'Н', c: '°C', h: 'сағ', s: 'с', m: 'м', t: 'т' },
     footer: {
       line: 'PETG-ден жасалған нақты ферма-көпір төңірегіндегі интерактивті зертхана: 270 × 54 × 44 мм, 50 г.',
       files: 'Модель файлдары',
