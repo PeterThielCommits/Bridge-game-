@@ -492,7 +492,7 @@ function ExperimentLog() {
         <button className="btn btn-sm" disabled={!rows.length} onClick={() => download('truss50-log.csv', 'text/csv;charset=utf-8', '﻿' + toCsv(log.entries))}>{t('results.log.csv')}</button>
         <button className="btn btn-sm" disabled={!rows.length} onClick={() => download('truss50-log.json', 'application/json', JSON.stringify(log.entries, null, 2))}>{t('results.log.json')}</button>
         <button className="btn btn-sm" onClick={() => fileRef.current?.click()}>{t('results.log.import')}</button>
-        <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => onImport(e.target.files?.[0])} />
+        <input ref={fileRef} type="file" accept="application/json,.json" hidden aria-label={t('results.log.import')} onChange={(e) => onImport(e.target.files?.[0])} />
         {sure ? (
           <span className="res-sure" role="alertdialog" aria-label={t('results.log.clearSure')}>
             {t('results.log.clearSure')}

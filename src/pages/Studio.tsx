@@ -141,6 +141,7 @@ export default function Studio() {
 
   return (
     <div className="stage-layout" data-testid="studio">
+      <h1 className="sr-only">{t('studio.title')}</h1>
       <div className="viewport">
         {webgl ? (
           data ? (

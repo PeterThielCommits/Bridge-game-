@@ -144,6 +144,7 @@ export default function Bench() {
 
   return (
     <div className="stage-layout" data-testid="bench">
+      <h1 className="sr-only">{t('bench.title')}</h1>
       <div className="viewport">
         {webgl ? (
           data ? (
