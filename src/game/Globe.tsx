@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Line, OrbitControls, Stars } from '@react-three/drei';
+import { Line, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
-import { feature, mesh } from 'topojson-client';
-import landTopo from 'world-atlas/land-110m.json';
-import countriesTopo from 'world-atlas/countries-110m.json';
-import { prefersReducedMotion } from '../three/webgl';
+import { GlBoundary, GlHealth } from '../three/health';
+import { isLowEnd, prefersReducedMotion } from '../three/webgl';
+import { earthCanvas } from './earth';
 
 export type PinState = 'locked' | 'open' | 'done';
 
@@ -25,100 +24,44 @@ export function toVec(lat: number, lon: number, r = 1): THREE.Vector3 {
   return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
 }
 
-type Ring = number[][];
-
-function ringsOf(g: unknown): Ring[] {
-  const geo = g as { type: string; coordinates: unknown; geometry?: unknown; features?: unknown[] };
-  if (geo.type === 'FeatureCollection') return (geo.features ?? []).flatMap(ringsOf);
-  if (geo.type === 'Feature') return ringsOf(geo.geometry);
-  if (geo.type === 'Polygon') return geo.coordinates as Ring[];
-  if (geo.type === 'MultiPolygon') return (geo.coordinates as Ring[][]).flat();
-  return [];
-}
-
-function earthTexture(): THREE.CanvasTexture {
-  const W = 2048;
-  const H = 1024;
-  const cv = document.createElement('canvas');
-  cv.width = W;
-  cv.height = H;
-  const c = cv.getContext('2d')!;
-  const X = (lon: number) => ((lon + 180) / 360) * W;
-  const Y = (lat: number) => ((90 - lat) / 180) * H;
-  const grad = c.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, '#0a1d33');
-  grad.addColorStop(0.5, '#06182b');
-  grad.addColorStop(1, '#0a1d33');
-  c.fillStyle = grad;
-  c.fillRect(0, 0, W, H);
-  c.strokeStyle = 'rgba(58,208,255,0.10)';
-  c.lineWidth = 1;
-  for (let lon = -180; lon <= 180; lon += 15) {
-    c.beginPath();
-    c.moveTo(X(lon), 0);
-    c.lineTo(X(lon), H);
-    c.stroke();
-  }
-  for (let lat = -75; lat <= 75; lat += 15) {
-    c.beginPath();
-    c.moveTo(0, Y(lat));
-    c.lineTo(W, Y(lat));
-    c.stroke();
-  }
-  type Topo = Parameters<typeof feature>[0];
-  const land = feature(landTopo as unknown as Topo, (landTopo as unknown as { objects: { land: never } }).objects.land);
-  c.beginPath();
-  for (const ring of ringsOf(land)) {
-    // unwrap longitudes across the antimeridian, then draw the ring at -360/0/+360 so it wraps cleanly
-    const pts: [number, number][] = [];
-    let shift = 0;
-    ring.forEach(([lon, lat], i) => {
-      if (i && Math.abs(lon + shift - pts[i - 1][0]) > 180) shift += lon + shift < pts[i - 1][0] ? 360 : -360;
-      pts.push([lon + shift, lat]);
-    });
-    for (const off of [-360, 0, 360]) {
-      pts.forEach(([lon, lat], i) => (i ? c.lineTo(X(lon + off), Y(lat)) : c.moveTo(X(lon + off), Y(lat))));
-      c.closePath();
-    }
-  }
-  const fill = c.createLinearGradient(0, 0, 0, H);
-  fill.addColorStop(0, '#1d3a4f');
-  fill.addColorStop(0.5, '#27495d');
-  fill.addColorStop(1, '#1d3a4f');
-  c.fillStyle = fill;
-  c.fill('evenodd');
-  c.strokeStyle = 'rgba(58,208,255,0.75)';
-  c.lineWidth = 1.6;
-  c.stroke();
-  // country borders
-  const cs = countriesTopo as unknown as { objects: { countries: never } };
-  const borders = mesh(countriesTopo as unknown as Topo, cs.objects.countries, (a: unknown, b: unknown) => a !== b) as unknown as {
-    coordinates: number[][][];
-  };
-  c.strokeStyle = 'rgba(255,255,255,0.16)';
-  c.lineWidth = 0.9;
-  c.beginPath();
-  for (const line of borders.coordinates) {
-    let prev = 0;
-    line.forEach(([lon, lat], i) => {
-      // do not draw a line across the whole map where a border crosses the antimeridian
-      if (!i || Math.abs(lon - prev) > 180) c.moveTo(X(lon), Y(lat));
-      else c.lineTo(X(lon), Y(lat));
-      prev = lon;
-    });
-  }
-  c.stroke();
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
-}
-
+// Rim glow. pow() of a negative number is undefined in GLSL (NaN on many phone GPUs), and values above 1 are clamped
+// differently from GPU to GPU, so both are kept in range explicitly.
 const ATMO_VS = 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
-const ATMO_FS = 'varying vec3 vN; void main(){ float i = pow(0.72 - dot(vN, vec3(0.0, 0.0, 1.0)), 3.0); gl_FragColor = vec4(0.23, 0.72, 1.0, 1.0) * i * 1.6; }';
+const ATMO_FS =
+  'varying vec3 vN; void main(){ float d = clamp(0.72 - dot(normalize(vN), vec3(0.0, 0.0, 1.0)), 0.0, 1.0); float i = clamp(d * d * d * 1.6, 0.0, 1.0); gl_FragColor = vec4(0.23 * i, 0.72 * i, 1.0 * i, i); }';
 
-function Planet() {
-  const tex = useMemo(earthTexture, []);
+/** A plain star field: ordinary points of a fixed pixel size (the shader based one misbehaved on some phones). */
+function StarField({ count }: { count: number }) {
+  const geo = useMemo(() => {
+    const pos = new Float32Array(count * 3);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    for (let i = 0; i < count; i++) {
+      const u = rnd() * 2 - 1;
+      const a = rnd() * Math.PI * 2;
+      const r = 14 + rnd() * 16;
+      const s = Math.sqrt(1 - u * u);
+      pos.set([r * s * Math.cos(a), r * u, r * s * Math.sin(a)], i * 3);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    return g;
+  }, [count]);
+  useEffect(() => () => geo.dispose(), [geo]);
+  return (
+    <points geometry={geo}>
+      <pointsMaterial color="#cfe6ff" size={1.6} sizeAttenuation={false} transparent opacity={0.75} depthWrite={false} />
+    </points>
+  );
+}
+
+function Planet({ small }: { small: boolean }) {
+  const tex = useMemo(() => {
+    const t = new THREE.CanvasTexture(earthCanvas(small ? 1024 : 2048));
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }, [small]);
   useEffect(() => () => tex.dispose(), [tex]);
   return (
     <group>
@@ -128,7 +71,7 @@ function Planet() {
       </mesh>
       <mesh scale={1.14}>
         <sphereGeometry args={[1, 64, 48]} />
-        <shaderMaterial vertexShader={ATMO_VS} fragmentShader={ATMO_FS} blending={THREE.AdditiveBlending} side={THREE.BackSide} transparent depthWrite={false} />
+        <shaderMaterial vertexShader={ATMO_VS} fragmentShader={ATMO_FS} blending={THREE.AdditiveBlending} side={THREE.BackSide} transparent depthWrite={false} depthTest />
       </mesh>
     </group>
   );
@@ -216,6 +159,8 @@ export interface GlobeProps {
   pins: Pin[];
   selected: string | null;
   onSelect: (id: string) => void;
+  /** called when the 3D view cannot be shown on this device (context lost, blank canvas, creation error) */
+  onFail?: (why: string) => void;
 }
 
 type LabelRefs = React.MutableRefObject<Map<string, HTMLElement>>;
@@ -260,40 +205,51 @@ function Framing() {
   return null;
 }
 
-export function Globe({ pins, selected, onSelect }: GlobeProps) {
+export function Globe({ pins, selected, onSelect, onFail }: GlobeProps) {
+  const small = useMemo(isLowEnd, []);
   const flying = useRef(false);
   const labels = useRef<Map<string, HTMLElement>>(new Map());
   const sel = pins.find((p) => p.id === selected) ?? null;
   const start = useMemo(() => toVec(38, 62).normalize().multiplyScalar(4.1).toArray() as [number, number, number], []);
   return (
     <div className="globe-wrap">
-      <Canvas dpr={[1, 2]} camera={{ position: start, fov: 34, near: 0.1, far: 60 }} gl={{ antialias: true, alpha: true }}>
-        <ambientLight intensity={0.9} />
-        <directionalLight position={[3, 2, 4]} intensity={1.4} />
-        <Stars radius={30} depth={20} count={2200} factor={2.4} fade speed={0.4} />
-        <Planet />
-        {pins.slice(1).map((p, i) => (
-          <Arc key={p.id} a={pins[i]} b={p} lit={pins[i].state === 'done'} />
-        ))}
-        {pins.map((p) => (
-          <PinMarker key={p.id} pin={p} selected={p.id === selected} onSelect={onSelect} />
-        ))}
-        <Framing />
-        <LabelProjector pins={pins} labels={labels} />
-        <Rig target={sel} flying={flying} />
-        <OrbitControls
-          makeDefault
-          enablePan={false}
-          enableDamping
-          dampingFactor={0.08}
-          minDistance={1.9}
-          maxDistance={5.4}
-          rotateSpeed={0.55}
-          autoRotate={!sel && !prefersReducedMotion()}
-          autoRotateSpeed={0.35}
-          onStart={() => (flying.current = false)}
-        />
-      </Canvas>
+      <GlBoundary onError={() => onFail?.('error')}>
+        <Canvas
+          dpr={[1, small ? 1.25 : 1.75]}
+          camera={{ position: start, fov: 34, near: 0.1, far: 60 }}
+          // opaque canvas: a transparent WebGL canvas is composited differently on every phone and was the source of a blank screen
+          gl={{ antialias: !small, alpha: false, powerPreference: 'high-performance' }}
+        >
+          <color attach="background" args={['#050910']} />
+          <ambientLight intensity={0.9} />
+          <directionalLight position={[3, 2, 4]} intensity={1.4} />
+          <StarField count={small ? 700 : 1400} />
+          <Planet small={small} />
+          {pins.slice(1).map((p, i) => (
+            <Arc key={p.id} a={pins[i]} b={p} lit={pins[i].state === 'done'} />
+          ))}
+          {pins.map((p) => (
+            <PinMarker key={p.id} pin={p} selected={p.id === selected} onSelect={onSelect} />
+          ))}
+          <Framing />
+          <LabelProjector pins={pins} labels={labels} />
+          <Rig target={sel} flying={flying} />
+          <GlHealth checkWhite onBad={(why) => onFail?.(why)} />
+          <OrbitControls
+            makeDefault
+            enablePan={false}
+            enableDamping
+            dampingFactor={0.08}
+            minDistance={1.9}
+            maxDistance={5.4}
+            rotateSpeed={0.55}
+            autoRotate={!sel && !prefersReducedMotion()}
+            autoRotateSpeed={0.35}
+            onStart={() => (flying.current = false)}
+          />
+        </Canvas>
+      </GlBoundary>
+      <div className="globe-vignette" aria-hidden="true" />
       <div className="g-labels" aria-hidden="true">
         {pins.map((p) => (
           <div

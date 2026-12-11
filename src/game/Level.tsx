@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import { ENVS, EnvLights } from '../three/Stage';
 import { BridgeMesh, type Finish } from '../three/BridgeMesh';
 import { useBridge } from '../three/useBridge';
+import { GlHealth } from '../three/health';
+import { useT } from '../i18n';
 import { isLowEnd, prefersReducedMotion } from '../three/webgl';
 import { loadCase } from '../three/loadCase';
 import type { BridgeData } from '../three/bridgeData';
@@ -585,6 +587,8 @@ function Framing({ phase }: { phase: Phase }) {
 
 export function Level(props: LevelProps) {
   const lowEnd = useMemo(isLowEnd, []);
+  const { t } = useT();
+  const [lost, setLost] = useState(false);
   const { data, lod, error } = useBridge({ fullMesh: !lowEnd });
   const cfg = ENVS[props.city.env];
   // a stable element: a new child on every HUD update would make drei re-render the whole environment cube map
@@ -593,7 +597,7 @@ export function Level(props: LevelProps) {
     <div className="game-stage" style={{ background: cfg.gradient }}>
       <Canvas
         dpr={[1, lowEnd ? 1.25 : 1.75]}
-        gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}
+        gl={{ antialias: !lowEnd, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}
         camera={{ position: [3.3, 1.3, 4.5], fov: 34, near: 0.02, far: 90 }}
         frameloop="always"
         onCreated={({ gl, scene }) => {
@@ -607,6 +611,7 @@ export function Level(props: LevelProps) {
         <directionalLight position={[3, 5, 2.5]} intensity={props.city.env === 'day' ? 1.6 : 1.0} />
         <hemisphereLight args={['#bcd7ff', cfg.floor, 0.35]} />
         <Framing phase={props.phase} />
+        <GlHealth onBad={() => setLost(true)} />
         {data && <World {...props} data={data} lod={lod} key={props.city.id} />}
         <OrbitControls
           makeDefault
@@ -623,6 +628,14 @@ export function Level(props: LevelProps) {
       </Canvas>
       {!data && !error && <Loader />}
       {error && <div className="studio-msg">{error}</div>}
+      {lost && (
+        <div className="studio-msg" role="alert">
+          <p>{t('game.ui.contextLost')}</p>
+          <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
+            {t('game.ui.reload')}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
