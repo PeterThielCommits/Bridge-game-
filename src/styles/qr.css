@@ -1,0 +1,259 @@
+/* QR showcase: two designer QR cards (Telegram on top, site below) for an interactive display */
+@property --qr-ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.qr-stage {
+  --qr: clamp(170px, min(32vh, 42vw), 430px);
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-0);
+  color: var(--text);
+  isolation: isolate;
+}
+.qr-stage.is-kiosk {
+  --qr: clamp(200px, min(38vh, 40vw), 560px);
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+}
+
+/* ---------- background ---------- */
+.qr-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.qr-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 20%, transparent 78%);
+  opacity: 0.6;
+}
+.qr-glow { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(70px); opacity: 0.5; animation: qr-drift 18s ease-in-out infinite alternate; }
+.qr-glow.g1 { left: -20vmax; top: -22vmax; background: radial-gradient(circle, rgba(58, 208, 255, 0.34), transparent 65%); }
+.qr-glow.g2 { right: -22vmax; bottom: -24vmax; background: radial-gradient(circle, rgba(255, 122, 26, 0.32), transparent 65%); animation-delay: -9s; }
+.qr-truss { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(70px, 14vh, 160px); opacity: 0.9; }
+.qr-truss path { fill: none; stroke: rgba(58, 208, 255, 0.2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: qr-draw 5s var(--ease) 0.2s forwards; }
+
+/* ---------- layout ---------- */
+.qr-wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(12px, 2.6vh, 28px);
+  width: min(1120px, 100%);
+  margin: auto;
+  padding: clamp(12px, 2.4vh, 28px) clamp(12px, 3vw, 28px);
+  box-sizing: border-box;
+}
+.is-kiosk .qr-wrap { width: min(1320px, 100%); }
+
+.qr-card {
+  --c1: var(--accent);
+  --c2: #ffd23f;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--qr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3.4vw, 52px);
+  padding: clamp(14px, 2.4vh, 28px) clamp(16px, 3.2vw, 40px);
+  border-radius: 30px;
+  background: linear-gradient(155deg, rgba(22, 30, 44, 0.86), rgba(7, 10, 16, 0.92));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  isolation: isolate;
+}
+.qr-telegram { --c1: #3ad0ff; --c2: #229ed9; }
+.qr-site { --c1: #ff7a1a; --c2: #ffd23f; }
+
+/* animated gradient border */
+.qr-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.6px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--qr-ang), transparent 0 52%, var(--c1) 70%, var(--c2) 85%, transparent 96%), linear-gradient(var(--line-strong), var(--line-strong));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: qr-spin 8s linear infinite;
+  pointer-events: none;
+}
+.qr-site::before { animation-duration: 10s; animation-direction: reverse; }
+.qr-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(60% 90% at 12% 50%, color-mix(in srgb, var(--c1) 18%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------- QR frame ---------- */
+.qr-frame { position: relative; width: var(--qr); aspect-ratio: 1; justify-self: center; filter: drop-shadow(0 18px 40px color-mix(in srgb, var(--c1) 38%, transparent)); }
+.qr-plate { position: absolute; inset: 0; border-radius: clamp(12px, 2.2vw, 22px); overflow: hidden; background: #fff; }
+.qr-plate svg { display: block; width: 100%; height: 100%; }
+.qr-corner { position: absolute; width: 22px; height: 22px; border: 0 solid var(--c1); pointer-events: none; }
+.qr-corner.c1 { left: -9px; top: -9px; border-width: 3px 0 0 3px; border-top-left-radius: 10px; }
+.qr-corner.c2 { right: -9px; top: -9px; border-width: 3px 3px 0 0; border-top-right-radius: 10px; }
+.qr-corner.c3 { left: -9px; bottom: -9px; border-width: 0 0 3px 3px; border-bottom-left-radius: 10px; }
+.qr-corner.c4 { right: -9px; bottom: -9px; border-width: 0 3px 3px 0; border-bottom-right-radius: 10px; }
+.qr-scan {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 5%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--c1), transparent);
+  box-shadow: 0 0 14px 2px var(--c1);
+  opacity: 0.6;
+  pointer-events: none;
+  animation: qr-sweep 3.4s ease-in-out infinite alternate;
+}
+
+/* ---------- copy ---------- */
+.qr-copy { min-width: 0; display: grid; gap: clamp(6px, 1.2vh, 14px); justify-items: start; }
+.qr-eyebrow { margin: 0; font: 600 0.78rem/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c1); }
+.qr-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.2vw + 0.4vh, 2.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  background: linear-gradient(100deg, #fff 10%, var(--c1) 55%, var(--c2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.is-kiosk .qr-title { font-size: clamp(1.5rem, 2.6vw + 0.5vh, 3rem); }
+.qr-sub { margin: 0; font-weight: 600; font-size: clamp(1rem, 1.3vw + 0.4vh, 1.4rem); color: var(--text); }
+.qr-lead { margin: 0; max-width: 46ch; color: var(--text-dim); font-size: clamp(0.88rem, 1vw + 0.3vh, 1.1rem); line-height: 1.5; }
+.qr-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--c1) 55%, transparent);
+  background: color-mix(in srgb, var(--c1) 12%, transparent);
+  color: var(--c1);
+  font: 600 clamp(0.82rem, 0.9vw + 0.3vh, 1.05rem)/1.2 var(--font-mono);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.qr-chip:hover { background: color-mix(in srgb, var(--c1) 22%, transparent); transform: translateY(-1px); }
+.qr-chip:focus-visible { outline: 2px solid var(--c1); outline-offset: 3px; }
+.qr-hint { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--text-mute); font-size: 0.86rem; }
+.qr-hint svg { color: var(--c1); animation: qr-pulse 2.2s ease-in-out infinite; }
+.qr-actions { margin-top: 2px; }
+
+/* ---------- controls ---------- */
+.qr-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 6px clamp(12px, 3vw, 28px) 22px;
+  box-sizing: border-box;
+}
+.qr-url { flex: 1 1 320px; min-width: 0; margin: 0; }
+.qr-url input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-2);
+  color: var(--text);
+  font: 500 0.88rem/1 var(--font-mono);
+}
+.qr-url input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.qr-url input[aria-invalid='true'] { border-color: var(--danger); }
+.qr-url p { margin: 6px 0 0; }
+.qr-bad { color: var(--danger); }
+.qr-exit {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 95;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(13, 18, 26, 0.7);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.2s, background 0.2s;
+}
+.qr-exit:hover, .qr-exit:focus-visible { opacity: 1; background: var(--ink-4); }
+.qr-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 96;
+  margin: 0;
+  max-width: calc(100vw - 32px);
+  transform: translate(-50%, 12px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink-4);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+  overflow-wrap: anywhere;
+}
+.qr-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- narrow / portrait: stack QR above its text ---------- */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .qr-stage { --qr: min(70vw, 330px); }
+  .qr-stage.is-kiosk { --qr: min(62vw, 34vh, 440px); }
+  .qr-card { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 22px 18px; }
+  .qr-copy { justify-items: center; }
+  .qr-lead { max-width: 36ch; }
+  .qr-card::after { background: radial-gradient(80% 50% at 50% 12%, color-mix(in srgb, var(--c1) 18%, transparent), transparent 70%); }
+}
+@media (max-width: 520px) {
+  .qr-corner { display: none; }
+  .qr-bar .btn-row { width: 100%; }
+  .qr-bar .btn-row .btn { flex: 1; }
+}
+
+/* ---------- motion ---------- */
+@keyframes qr-spin { to { --qr-ang: 360deg; } }
+@keyframes qr-sweep { from { top: 5%; } to { top: 94%; } }
+@keyframes qr-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(5vmax, 4vmax, 0) scale(1.12); } }
+@keyframes qr-draw { to { stroke-dashoffset: 0; } }
+@keyframes qr-pulse { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.14); } }
+@media (prefers-reduced-motion: reduce) {
+  .qr-card::before, .qr-glow, .qr-scan, .qr-hint svg { animation: none; }
+  .qr-scan { display: none; }
+  .qr-truss path { animation: none; stroke-dashoffset: 0; }
+  .qr-toast, .qr-chip, .qr-exit { transition: none; }
+}
