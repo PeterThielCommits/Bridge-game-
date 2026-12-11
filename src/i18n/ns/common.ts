@@ -5,7 +5,7 @@ export default ns(
     brand: { name: 'TRUSS·50', tag: 'Мост на 50 грамм' },
     nav: {
       home: 'Главная', studio: 'Студия', lab: 'Лаборатория', materials: 'Материалы', results: 'Результаты',
-      blueprint: 'Чертёж', bench: 'Стенд', play: 'Играть', teach: 'Учителям', team: 'Авторы', menu: 'Меню',
+      blueprint: 'Чертёж', bench: 'Стенд', play: 'Играть', teach: 'Учителям', team: 'Авторы', qr: 'QR-экран', menu: 'Меню',
     },
     cta: {
       play: 'Играть в Bridge Quest', studio: 'Открыть 3D-студию', lab: 'В лабораторию', download: 'Скачать', share: 'Поделиться',
@@ -32,7 +32,7 @@ export default ns(
     brand: { name: 'TRUSS·50', tag: 'The 50-gram bridge' },
     nav: {
       home: 'Home', studio: 'Studio', lab: 'Lab', materials: 'Materials', results: 'Results',
-      blueprint: 'Blueprint', bench: 'Test bench', play: 'Play', teach: 'For teachers', team: 'Authors', menu: 'Menu',
+      blueprint: 'Blueprint', bench: 'Test bench', play: 'Play', teach: 'For teachers', team: 'Authors', qr: 'QR screen', menu: 'Menu',
     },
     cta: {
       play: 'Play Bridge Quest', studio: 'Open the 3D studio', lab: 'Go to the lab', download: 'Download', share: 'Share',
@@ -59,7 +59,7 @@ export default ns(
     brand: { name: 'TRUSS·50', tag: '50 грамдық көпір' },
     nav: {
       home: 'Басты бет', studio: 'Студия', lab: 'Зертхана', materials: 'Материалдар', results: 'Нәтижелер',
-      blueprint: 'Сызба', bench: 'Сынақ стенді', play: 'Ойнау', teach: 'Мұғалімдерге', team: 'Авторлар', menu: 'Мәзір',
+      blueprint: 'Сызба', bench: 'Сынақ стенді', play: 'Ойнау', teach: 'Мұғалімдерге', team: 'Авторлар', qr: 'QR-экран', menu: 'Мәзір',
     },
     cta: {
       play: 'Bridge Quest ойнау', studio: '3D студияны ашу', lab: 'Зертханаға', download: 'Жүктеу', share: 'Бөлісу',

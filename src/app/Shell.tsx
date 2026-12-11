@@ -79,6 +79,7 @@ function Header({ solid, current }: { solid: boolean; current: string }) {
             </Link>
           ))}
           <Link to="/team">{t('nav.team')}</Link>
+          <Link to="/qr">{t('nav.qr')}</Link>
           <Link to="/play" style={{ color: 'var(--accent)' }}>
             ▶ {t('nav.play')}
           </Link>
@@ -115,6 +116,9 @@ function Footer() {
               </li>
               <li>
                 <Link to="/team">{t('nav.team')}</Link>
+              </li>
+              <li>
+                <Link to="/qr">{t('nav.qr')}</Link>
               </li>
             </ul>
           </div>
