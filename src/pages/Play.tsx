@@ -15,6 +15,16 @@ import type { Pin } from '../game/Globe';
 import '../styles/game.css';
 
 const Globe = lazy(() => import('../game/Globe').then((m) => ({ default: m.Globe })));
+const FlatMap = lazy(() => import('../game/FlatMap').then((m) => ({ default: m.FlatMap })));
+
+const VIEW_KEY = 'truss50.view';
+const savedView = (): 'globe' | 'map' => {
+  try {
+    return localStorage.getItem(VIEW_KEY) === 'map' ? 'map' : 'globe';
+  } catch {
+    return 'globe';
+  }
+};
 const Level = lazy(() => import('../game/Level').then((m) => ({ default: m.Level })));
 
 type Screen = 'map' | 'build' | 'run' | 'test';
@@ -67,6 +77,27 @@ export default function Play() {
   const [auto, setAuto] = useState(false);
   const [confirmWipe, setConfirmWipe] = useState(false);
   const webgl = useMemo(hasWebGL, []);
+  const [view, setView] = useState<'globe' | 'map'>(() => (hasWebGL() ? savedView() : 'map'));
+  const [fellBack, setFellBack] = useState(false);
+  const pickView = (v: 'globe' | 'map') => {
+    setView(v);
+    setFellBack(false);
+    try {
+      localStorage.setItem(VIEW_KEY, v);
+    } catch {
+      /* ignore */
+    }
+  };
+  // the 3D globe could not be shown on this device: switch to the flat map and remember it
+  const globeFailed = () => {
+    setView('map');
+    setFellBack(true);
+    try {
+      localStorage.setItem(VIEW_KEY, 'map');
+    } catch {
+      /* ignore */
+    }
+  };
   const input = useRef<Input>({ dir: 0, auto: false, hold: false });
   const live = useRef<Live>({ x01: 0, kg: 0, ratio: 0, creaking: false, deflMm: 0, exag: 1, extraKg: 0 });
   const pending = useRef<{ kind: 'win' | 'lose'; ev: Evaluation } | null>(null);
@@ -216,7 +247,7 @@ export default function Play() {
     return () => window.clearTimeout(id);
   }, [banner]);
 
-  if (!webgl) {
+  if (!webgl && screen !== 'map') {
     return (
       <div className="game">
         <div className="studio-msg">
@@ -252,8 +283,29 @@ export default function Play() {
       <div className="game" data-testid="game-map">
         <div className="game-stage globe-bg">
           <Suspense fallback={<Loader />}>
-            <Globe pins={pins} selected={sel} onSelect={(id) => (sfx.click(), setSel(id))} />
+            {view === 'globe' && webgl ? (
+              <Globe pins={pins} selected={sel} onSelect={(id) => (sfx.click(), setSel(id))} onFail={globeFailed} />
+            ) : (
+              <FlatMap pins={pins} selected={sel} onSelect={(id) => (sfx.click(), setSel(id))} />
+            )}
           </Suspense>
+          {webgl && (
+            <div className="g-view">
+              <div className="seg" role="group" aria-label={t('game.ui.view')}>
+                <button type="button" aria-pressed={view === 'globe'} onClick={() => pickView('globe')}>
+                  {t('game.ui.viewGlobe')}
+                </button>
+                <button type="button" aria-pressed={view === 'map'} onClick={() => pickView('map')}>
+                  {t('game.ui.viewMap')}
+                </button>
+              </div>
+              {fellBack && (
+                <p className="g-notice" role="status">
+                  {t('game.ui.fellBack')}
+                </p>
+              )}
+            </div>
+          )}
         </div>
         <div className="g-side panel">
           <header className="g-head">

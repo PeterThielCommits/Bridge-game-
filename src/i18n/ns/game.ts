@@ -6,7 +6,7 @@ export default ns(
     lead: 'Увеличь наш мост до размеров города, выбери материал и пройди по нему. Выдержит ли он толпу, ветер, землетрясение и жару?',
     model: 'Игровая модель упрощена: за основу взят расчёт настоящего образца 50 г (страница «Результаты»), дальше действуют закон «квадрат — куб» и простые множители опасностей. Формулы — в «Лаборатории».',
     u: { g: 'г', kg: 'кг', t: 'т', kt: 'тыс. т' },
-    ui: { map: 'К карте', sound: 'Звук', fullscreen: 'На весь экран', reset: 'Сбросить прогресс', resetAsk: 'Точно? Нажми ещё раз', webgl: 'Для игры нужен WebGL. Откройте страницу в современном браузере.', loading: 'Загрузка моста…' },
+    ui: { map: 'К карте', sound: 'Звук', fullscreen: 'На весь экран', reset: 'Сбросить прогресс', resetAsk: 'Точно? Нажми ещё раз', webgl: 'Для игры нужен WebGL. Откройте страницу в современном браузере.', loading: 'Загрузка моста…', view: 'Вид карты', viewGlobe: 'Глобус', viewMap: 'Карта', contextLost: 'Видеочип телефона остановил 3D-сцену (часто из-за экономии заряда).', reload: 'Перезапустить', fellBack: '3D-глобус не запустился на этом устройстве, показана плоская карта.' },
     map: {
       pick: 'Выбери город на глобусе',
       hint: 'Вращай глобус мышью или пальцем',
@@ -141,7 +141,7 @@ export default ns(
     lead: 'Scale our bridge up to city size, pick a material and walk across it. Will it survive the crowd, the wind, the earthquake and the heat?',
     model: 'The game model is simplified: it starts from the analysis of the real 50 g sample (the Results page), then applies the square–cube law and simple hazard multipliers. The formulas are in the Lab.',
     u: { g: 'g', kg: 'kg', t: 't', kt: 'kt' },
-    ui: { map: 'To the map', sound: 'Sound', fullscreen: 'Fullscreen', reset: 'Reset progress', resetAsk: 'Sure? Press again', webgl: 'The game needs WebGL. Please open the page in a modern browser.', loading: 'Loading the bridge…' },
+    ui: { map: 'To the map', sound: 'Sound', fullscreen: 'Fullscreen', reset: 'Reset progress', resetAsk: 'Sure? Press again', webgl: 'The game needs WebGL. Please open the page in a modern browser.', loading: 'Loading the bridge…', view: 'Map view', viewGlobe: 'Globe', viewMap: 'Map', contextLost: 'The phone graphics chip stopped the 3D scene (often because of battery saving).', reload: 'Reload', fellBack: 'The 3D globe could not start on this device, so the flat map is shown.' },
     map: {
       pick: 'Pick a city on the globe',
       hint: 'Drag the globe with the mouse or a finger',
@@ -276,7 +276,7 @@ export default ns(
     lead: 'Біздің көпірді қала өлшеміне дейін үлкейтіп, материал таңда да, үстімен жүр. Ол халықты, желді, жер сілкінісін және ыстықты көтере ме?',
     model: 'Ойын моделі жеңілдетілген: негізіне массасы 50 г нақты үлгінің есебі алынған («Нәтижелер» беті), әрі қарай «шаршы — куб» заңы мен қауіптердің қарапайым көбейткіштері әрекет етеді. Формулалар «Зертханада».',
     u: { g: 'г', kg: 'кг', t: 'т', kt: 'мың т' },
-    ui: { map: 'Картаға', sound: 'Дыбыс', fullscreen: 'Толық экран', reset: 'Нәтижені тастау', resetAsk: 'Сенімдісіз бе? Қайта басыңыз', webgl: 'Ойынға WebGL керек. Бетті заманауи браузерде ашыңыз.', loading: 'Көпір жүктелуде…' },
+    ui: { map: 'Картаға', sound: 'Дыбыс', fullscreen: 'Толық экран', reset: 'Нәтижені тастау', resetAsk: 'Сенімдісіз бе? Қайта басыңыз', webgl: 'Ойынға WebGL керек. Бетті заманауи браузерде ашыңыз.', loading: 'Көпір жүктелуде…', view: 'Карта түрі', viewGlobe: 'Глобус', viewMap: 'Карта', contextLost: 'Телефонның бейнечипі 3D сахнаны тоқтатты (көбіне заряд үнемдеуге байланысты).', reload: 'Қайта жүктеу', fellBack: '3D глобус бұл құрылғыда іске қосылмады, жазық карта көрсетілді.' },
     map: {
       pick: 'Глобустан қала таңда',
       hint: 'Глобусты тышқанмен немесе саусақпен айналдыр',
