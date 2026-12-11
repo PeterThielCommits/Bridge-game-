@@ -4,9 +4,9 @@ import { useCallback } from 'react';
 export type Lang = 'ru' | 'en' | 'kk';
 
 export const LANGS: { id: Lang; short: string; name: string; locale: string }[] = [
+  { id: 'kk', short: 'ҚАЗ', name: 'Қазақша', locale: 'kk-KZ' },
   { id: 'ru', short: 'RU', name: 'Русский', locale: 'ru-RU' },
   { id: 'en', short: 'EN', name: 'English', locale: 'en-US' },
-  { id: 'kk', short: 'ҚАЗ', name: 'Қазақша', locale: 'kk-KZ' },
 ];
 
 export type Tree = { [k: string]: string | string[] | Tree };
@@ -48,17 +48,17 @@ export function translateList(lang: Lang, path: string): string[] {
   return Array.isArray(v) ? v : [];
 }
 
+/** Kazakh is the main language of the site: it is used unless the visitor has picked another one. */
+export const DEFAULT_LANG: Lang = 'kk';
+
 function detect(): Lang {
   try {
     const saved = localStorage.getItem('truss50.lang') as Lang | null;
     if (saved && ['ru', 'en', 'kk'].includes(saved)) return saved;
-    const nav = (navigator.language || 'en').toLowerCase();
-    if (nav.startsWith('kk')) return 'kk';
-    if (nav.startsWith('ru')) return 'ru';
   } catch {
     /* SSR / privacy mode */
   }
-  return 'en';
+  return DEFAULT_LANG;
 }
 
 interface LangState {
