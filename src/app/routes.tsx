@@ -22,6 +22,7 @@ export const ROUTES: Record<string, RouteDef> = {
   bench: { key: 'bench', page: lazy(() => import('../pages/Bench')), immersive: true },
   play: { key: 'play', page: lazy(() => import('../pages/Play')), immersive: true },
   teach: { key: 'teach', page: lazy(() => import('../pages/Teach')) },
+  team: { key: 'team', page: lazy(() => import('../pages/Team')) },
 };
 
 export const NAV_ORDER = ['studio', 'lab', 'materials', 'results', 'blueprint', 'bench', 'teach'] as const;
