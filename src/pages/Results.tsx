@@ -220,6 +220,7 @@ function VideoBlock() {
         <div className="btn-row">
           <a className="btn btn-sm" href={`${base}media/class-presentation-kk.mp4`} download>{t('results.video.download')}</a>
           <Link to="/lab" className="btn btn-sm btn-ghost">{t('nav.lab')} →</Link>
+          <Link to="/team" className="btn btn-sm btn-ghost">{t('nav.team')} →</Link>
         </div>
       </div>
     </div>

@@ -35,7 +35,7 @@ export default ns(
     },
     video: {
       lead: 'Презентация проекта для класса: расчёт, МКЭ, печать. Видео на казахском языке, длительность 2 мин 12 с. Все числа из него собраны на странице «Лаборатория».',
-      credits: 'В финальных титрах видео указаны участники команды.',
+      credits: 'Участники команды указаны в финальных титрах видео и на странице «Авторы».',
       no: 'Ваш браузер не показывает видео. Скачать файл можно по ссылке ниже.', download: 'Скачать видео (MP4)',
     },
     print: {
@@ -95,7 +95,7 @@ export default ns(
     },
     video: {
       lead: 'The class presentation: calculation, FEM, printing. The video is in Kazakh and lasts 2 min 12 s. Every number from it is collected on the Lab page.',
-      credits: 'The end credits of the video list the team members.',
+      credits: 'The team members are listed in the end credits of the video and on the Authors page.',
       no: 'Your browser cannot play this video. Download the file with the link below.', download: 'Download video (MP4)',
     },
     print: {
@@ -155,7 +155,7 @@ export default ns(
     },
     video: {
       lead: 'Сыныпқа арналған жоба презентациясы: есеп, МЭӘ, басу. Бейне қазақ тілінде, ұзақтығы 2 мин 12 с. Одан алынған барлық сандар «Зертхана» бетінде жиналған.',
-      credits: 'Бейненің соңғы титрларында команда мүшелері көрсетілген.',
+      credits: 'Команда мүшелері бейненің соңғы титрларында және «Авторлар» бетінде көрсетілген.',
       no: 'Браузеріңіз бейнені көрсете алмайды. Файлды төмендегі сілтемеден жүктеп алыңыз.', download: 'Бейнені жүктеу (MP4)',
     },
     print: {

@@ -10,6 +10,7 @@ import { LoadBlock } from '../three/overlays';
 import type { PaintMode } from '../three/paint';
 import { Link } from '../app/router';
 import { Reveal } from '../app/motion';
+import { PEOPLE } from '../data/team';
 import { useT } from '../i18n';
 import { GEO } from '../engineering/geometry';
 import { FEA } from '../engineering/capacity';
@@ -269,6 +270,27 @@ export default function Home() {
               <p className="small mute">{t('home.media.transcript')}</p>
             </Reveal>
           </div>
+        </section>
+
+        <section className="section container">
+          <Reveal>
+            <div className="team-strip">
+              <div>
+                <p className="eyebrow">★ {t('team.eyebrow')}</p>
+                <h2>{t('team.strip.title')}</h2>
+                <p>{t('team.strip.p')}</p>
+                <Link to="/team" className="btn">{t('team.strip.cta')} →</Link>
+              </div>
+              <ul className="team-chips">
+                {PEOPLE.map((p) => (
+                  <li key={p.id} className="team-chip" style={{ ['--c' as string]: p.color }}>
+                    <b>{p.name}</b>
+                    <span>{t(`team.people.${p.id}.role`)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </section>
 
         <section className="section container">

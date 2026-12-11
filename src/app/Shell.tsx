@@ -4,6 +4,7 @@ import { NAV_ORDER, ROUTES } from './routes';
 import { LANGS, useLang, useT } from '../i18n';
 import { Loader } from '../components/Loader';
 import NotFound from '../pages/NotFound';
+import '../styles/team.css';
 
 function Logo() {
   return (
@@ -77,6 +78,7 @@ function Header({ solid, current }: { solid: boolean; current: string }) {
               {t(`nav.${k}`)}
             </Link>
           ))}
+          <Link to="/team">{t('nav.team')}</Link>
           <Link to="/play" style={{ color: 'var(--accent)' }}>
             ▶ {t('nav.play')}
           </Link>
@@ -96,6 +98,9 @@ function Footer() {
           <div>
             <Logo />
             <p style={{ marginTop: 14, maxWidth: 380 }}>{t('footer.line')}</p>
+            <p className="footer-made">
+              <Link to="/team">{t('footer.made')}</Link>
+            </p>
           </div>
           <div>
             <h4>{t('footer.sections')}</h4>
@@ -107,6 +112,9 @@ function Footer() {
               ))}
               <li>
                 <Link to="/play">{t('nav.play')}</Link>
+              </li>
+              <li>
+                <Link to="/team">{t('nav.team')}</Link>
               </li>
             </ul>
           </div>
