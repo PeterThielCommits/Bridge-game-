@@ -16,6 +16,7 @@
 | **Чертёж** | Чертёж A3, печать в PDF, экспорт DXF |
 | **Стенд** | Виртуальный стенд нагружения, как в видео |
 | **Учителям** | Планы уроков, протокол классного эксперимента, листы-задания A4, тест, глоссарий, сертификат, режим проектора |
+| **Авторы** | Команда 10 «А» класса — имена и роли из финальных титров видео, о проекте и инструментах |
 | **Игра Bridge Quest** | Глобус, 8 городов (школьная лаборатория → Сан-Франциско): выберите материал и раскосы, пройдите по мосту сквозь толпу, ветер, землетрясение и жару; краш-тест до разрушения |
 
 Три языка: русский, English, қазақша. Всё хранится локально в браузере, ничего не отправляется.
@@ -58,7 +59,7 @@ docs/PLAN.md      подробный план проекта
 
 Interactive 3D lab, studio and adventure game built around a real **50 g** PETG Warren-truss bridge, 3D printed at school (the model weighs 55.7 g; the print came out at 50.0 g because of under-extrusion).
 
-**Sections:** Home (scroll story) · Studio (3D viewer: colour — black by default, finishes, exploded view, section, load with deflection, stress map) · Lab (calculator with KaTeX formulas) · Materials (10 materials) · Results (FEA numbers labelled *from FEA*, own numbers labelled *model estimate*, a log for your own measurements) · Blueprint (A3 drawing, PDF, DXF) · Test bench · For teachers (lesson plans, class experiment protocol, A4 worksheets, quiz, glossary, certificate, projector mode) · **Bridge Quest** (globe, 8 cities, crowd/wind/quake/heat/humidity, crash test).
+**Sections:** Home (scroll story) · Studio (3D viewer: colour — black by default, finishes, exploded view, section, load with deflection, stress map) · Lab (calculator with KaTeX formulas) · Materials (10 materials) · Results (FEA numbers labelled *from FEA*, own numbers labelled *model estimate*, a log for your own measurements) · Blueprint (A3 drawing, PDF, DXF) · Test bench · For teachers (lesson plans, class experiment protocol, A4 worksheets, quiz, glossary, certificate, projector mode) · Authors (class 10 “A”, as in the video credits) · **Bridge Quest** (globe, 8 cities, crowd/wind/quake/heat/humidity, crash test).
 
 ```bash
 npm ci && npm run dev
@@ -71,7 +72,7 @@ The game is a simplified model (square–cube scaling plus documented hazard mul
 
 Мектепте 3D-принтерде басылған нақты **50 г** PETG Уоррен-ферма көпірінің айналасындағы интерактивті 3D-зертхана, студия және шытырман оқиғалы ойын (модельдің салмағы 55,7 г, басылғаны 50,0 г — толық құйылмағандықтан).
 
-**Бөлімдер:** Басты бет · Студия (түс — әдепкіде қара, өңдеу, бөлшектеу, қима, жүктеме, кернеу картасы) · Зертхана (KaTeX формулалары) · Материалдар · Нәтижелер («FEA-дан» және «модель бағасы» таңбалары) · Сызба (A3, PDF, DXF) · Сынақ стенді · Мұғалімдерге (сабақ жоспарлары, сынып тәжірибесі, A4 парақтар, тест, глоссарий, сертификат, проектор режимі) · **Bridge Quest** (глобус, 8 қала, қауіптер, бұзғанша сынау).
+**Бөлімдер:** Басты бет · Студия (түс — әдепкіде қара, өңдеу, бөлшектеу, қима, жүктеме, кернеу картасы) · Зертхана (KaTeX формулалары) · Материалдар · Нәтижелер («FEA-дан» және «модель бағасы» таңбалары) · Сызба (A3, PDF, DXF) · Сынақ стенді · Мұғалімдерге (сабақ жоспарлары, сынып тәжірибесі, A4 парақтар, тест, глоссарий, сертификат, проектор режимі) · Авторлар (10 «А» сыныбы, бейне титрларындағыдай) · **Bridge Quest** (глобус, 8 қала, қауіптер, бұзғанша сынау).
 
 ```bash
 npm ci && npm run dev
