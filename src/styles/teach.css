@@ -1,0 +1,79 @@
+/* Teach page: nav chips, lesson plans, protocol, worksheet paper, quiz, glossary, certificate, projector mode. */
+.lead { font-size: 1.05rem; max-width: 780px; }
+.tc-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+.tc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tc-nav .chip { cursor: pointer; font-family: var(--font-body); font-size: 0.86rem; padding: 8px 14px; }
+.tc-nav .chip:hover { border-color: var(--blue); color: var(--text); }
+.tc-sec { scroll-margin-top: calc(var(--header-h) + 8px); }
+
+.tc-plans { display: grid; gap: 16px; }
+.tc-plan h4 { margin: 12px 0 4px; font-size: 0.95rem; color: var(--text); }
+.tc-plan ul, .tc-steps, .tc-safety ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.tc-plan p { margin: 8px 0 0; font-size: 0.94rem; }
+.tc-steps li, .tc-plan li, .tc-safety li { font-size: 0.95rem; color: var(--text-dim); }
+.tc-steps li::marker { color: var(--accent); font-weight: 700; }
+
+.tc-protocol { align-items: start; }
+.tc-safety h3 { margin: 0 0 10px; }
+.tc-safety { align-self: start; padding: 18px 22px; }
+
+.tc-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+.tc-variant { display: flex; align-items: center; gap: 10px; }
+.tc-variant input { width: 84px; }
+.btn[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-hot); }
+
+/* worksheet paper: also used by the printout, so it is plain black on white */
+.ws-preview { overflow-x: auto; padding: 8px 0 12px; }
+.ws-paper { width: min(100%, 794px); margin-inline: auto; padding: 36px 44px; background: #fff; color: #111; border-radius: 6px; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9); font: 400 14px/1.5 var(--font-body); }
+.ws-paper h3 { margin: 0; font: 700 20px/1.2 var(--font-display); color: #111; }
+.ws-paper header { padding-bottom: 12px; border-bottom: 2px solid #111; margin-bottom: 14px; }
+.ws-var { margin: 6px 0 0; font: 600 12px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: #555; }
+.ws-meta { display: flex; gap: 22px; margin-top: 14px; font-size: 13px; }
+.ws-meta span { display: flex; align-items: flex-end; gap: 6px; flex: 1; }
+.ws-meta i, .ws-line i { flex: 1; border-bottom: 1px solid #111; min-width: 60px; height: 16px; }
+.ws-meta i.short { max-width: 90px; }
+.ws-paper ol { margin: 0; padding-left: 1.4em; display: grid; gap: 14px; }
+.ws-paper li { padding-left: 4px; break-inside: avoid; }
+.ws-paper li p { margin: 0; color: #111; }
+.ws-line { display: flex; align-items: flex-end; gap: 8px; margin-top: 10px !important; font-size: 13px; color: #444 !important; }
+.ws-key { margin-top: 4px !important; padding: 4px 10px; background: #fff3e0; border-left: 3px solid #ff7a1a; font: 600 13px var(--font-mono); }
+.ws-paper footer { margin-top: 22px; padding-top: 8px; border-top: 1px solid #bbb; font: 500 11px var(--font-mono); color: #777; }
+@media print {
+  body.print-mode > .print-a4 .ws-paper { box-shadow: none; width: 100%; padding: 0; border-radius: 0; font-size: 12.5pt; }
+}
+
+.quiz-list { display: grid; gap: 14px; }
+.quiz-q { margin: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, var(--ink-2), var(--ink-1)); min-width: 0; }
+.quiz-q legend { float: left; width: 100%; padding: 0; margin-bottom: 12px; font: 600 1.02rem/1.4 var(--font-body); color: var(--text); }
+.quiz-q legend .num { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-hot); font-size: 0.8rem; }
+.quiz-q.is-right { border-color: rgba(74, 222, 128, 0.5); }
+.quiz-q.is-wrong { border-color: rgba(255, 77, 94, 0.45); }
+.quiz-opts { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 720px) { .quiz-opts { grid-template-columns: minmax(0, 1fr); } }
+.quiz-opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; font-size: 0.92rem; color: var(--text-dim); background: var(--ink-1); transition: border-color 0.2s, background 0.2s; }
+.quiz-opt:hover { border-color: var(--blue); }
+.quiz-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.quiz-opt b { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--ink-4); font: 700 0.76rem var(--font-mono); color: var(--text); }
+.quiz-opt.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.quiz-opt:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+.quiz-opt.ok { border-color: var(--ok); background: rgba(74, 222, 128, 0.1); }
+.quiz-opt.bad { border-color: var(--danger); background: rgba(255, 77, 94, 0.1); }
+.quiz-why { margin: 12px 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.quiz-score { font: 700 1.3rem var(--font-display); color: var(--accent-hot); }
+
+.gloss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; }
+@media (max-width: 760px) { .gloss { grid-template-columns: minmax(0, 1fr); } }
+.gloss > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--ink-1); }
+.gloss dt { font: 700 0.98rem var(--font-display); color: var(--accent-hot); margin-bottom: 4px; }
+.gloss dd { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
+
+.tc-cert { align-items: center; }
+.tc-cert-canvas { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line-strong); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9); }
+.tc-cert .btn { margin-top: 8px; }
+
+/* projector mode: larger type for the back row, no footer */
+html.projector { font-size: 125%; }
+html.projector body { font-size: 20px; }
+html.projector .footer { display: none; }
+/* the header keeps its normal size: only the lesson content grows */
+html.projector .nav a { font-size: 0.7rem; padding: 8px 9px; }

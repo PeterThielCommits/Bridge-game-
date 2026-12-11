@@ -1,0 +1,118 @@
+import { ns } from '../index';
+
+export default ns(
+  {
+    title: 'Студия',
+    webgl: 'Откройте сайт в браузере с поддержкой WebGL, чтобы вертеть мост в 3D. Ниже — фото настоящей модели.',
+    loadError: 'Не удалось загрузить 3D-модель. Проверьте соединение и обновите страницу.',
+    hint: 'Тяните — вращать · колесо — масштаб · правая кнопка — сдвиг',
+    sec: { look: 'Внешний вид', view: 'Вид и разрез', load: 'Нагрузка', print: 'Печать слой за слоем', share: 'Файлы и ссылка' },
+    look: {
+      color: 'Цвет модели', custom: 'Свой цвет', finish: 'Покрытие', env: 'Окружение', hue: 'Радужный цикл',
+      paint: 'Раскраска', parts: 'Цвета деталей',
+    },
+    colors: {
+      black: 'Чёрный (как напечатан)', graphite: 'Графит', white: 'Белый', orange: 'Оранжевый', cyan: 'Голубой', red: 'Красный',
+      green: 'Зелёный', yellow: 'Жёлтый', purple: 'Фиолетовый', pink: 'Розовый', silver: 'Серебро', gold: 'Золото',
+    },
+    finish: { matte: 'Матовый', satin: 'Сатин', gloss: 'Глянец', metal: 'Металл', glass: 'Стекло', glow: 'Свечение', print: 'Слои печати' },
+    env: { studio: 'Студия', sunset: 'Закат', neon: 'Неон', day: 'День', night: 'Ночь' },
+    paint: { plain: 'Однотонный', part: 'По деталям', stress: 'Напряжения' },
+    part: { topChord: 'Верхний пояс', bottomChord: 'Нижний пояс', diagonal: 'Раскосы', topBeam: 'Верхние поперечины', bottomBeam: 'Нижние поперечины', loadRib: 'Рёбра для груза' },
+    view: {
+      mode: 'Режим', solid: 'Тело', wire: 'Сетка', xray: 'Рентген', blueprint: 'Чертёж',
+      explode: 'Разнесённый вид', cut: 'Сечение', axis: 'Ось сечения', pos: 'Положение сечения', dims: 'Размеры', rotate: 'Автовращение', floor: 'Подиум',
+      iso: 'Объём', front: 'Сбоку', top: 'Сверху', end: 'С торца',
+    },
+    load: {
+      kg: 'Груз на настиле', pos: 'Положение груза', bracing: 'Верхние связи (+3,7 г)', exag: 'Усиление прогиба', exagNote: 'Прогиб на экране увеличен в {n} раз',
+      mass: 'Масса моста', defl: 'Прогиб под грузом', sigma: 'Напряжение в стержне', sigmaPeak: 'Пик у узлов (Kt≈1,43)',
+      meter: 'Запас прочности', safe: 'В пределах нормы', caution: 'Предел — возможна потеря устойчивости', fail: 'Разрушение',
+      short: 'безопасно кратко', failure: 'разрушение', linear: 'линейный изгиб',
+      heldAt: 'Ёмкость при таком положении: ×{f}',
+      note: 'Ёмкости 49 / 22 / 15 кг для центра — из FEA проекта. Пересчёт на положение груза и пики напряжений — оценка модели.',
+      try15: 'Тест из видео: 15 кг',
+    },
+    print: {
+      on: 'Показать печать', play: 'Печатать', pause: 'Пауза', progress: 'Высота печати', layer: 'Слой', height: 'Высота', mass: 'Выложено материала',
+      note: 'Слой 0,2 мм. Масса считается по площади сечения STL и приведена к фактическим 50 г.',
+    },
+    share: { shot: 'Скриншот PNG', link: 'Ссылка на этот вид', copied: 'Ссылка скопирована', reset: 'Сбросить всё', stl: 'STL', step: 'STEP', mf: '3MF', files: 'Исходные файлы CAD' },
+  },
+  {
+    title: 'Studio',
+    webgl: 'Open the site in a browser with WebGL to spin the bridge in 3D. Below is a photo of the real model.',
+    loadError: 'The 3D model could not be loaded. Check your connection and reload the page.',
+    hint: 'Drag to rotate · wheel to zoom · right button to pan',
+    sec: { look: 'Appearance', view: 'View & section', load: 'Load', print: 'Print layer by layer', share: 'Files & link' },
+    look: {
+      color: 'Model colour', custom: 'Custom colour', finish: 'Finish', env: 'Environment', hue: 'Rainbow cycle',
+      paint: 'Colouring', parts: 'Part colours',
+    },
+    colors: {
+      black: 'Black (as printed)', graphite: 'Graphite', white: 'White', orange: 'Orange', cyan: 'Cyan', red: 'Red',
+      green: 'Green', yellow: 'Yellow', purple: 'Purple', pink: 'Pink', silver: 'Silver', gold: 'Gold',
+    },
+    finish: { matte: 'Matte', satin: 'Satin', gloss: 'Gloss', metal: 'Metal', glass: 'Glass', glow: 'Glow', print: 'Print layers' },
+    env: { studio: 'Studio', sunset: 'Sunset', neon: 'Neon', day: 'Day', night: 'Night' },
+    paint: { plain: 'Single colour', part: 'By part', stress: 'Stress' },
+    part: { topChord: 'Top chord', bottomChord: 'Bottom chord', diagonal: 'Diagonals', topBeam: 'Top cross beams', bottomBeam: 'Bottom cross beams', loadRib: 'Load ribs' },
+    view: {
+      mode: 'Mode', solid: 'Solid', wire: 'Mesh', xray: 'X-ray', blueprint: 'Blueprint',
+      explode: 'Exploded view', cut: 'Section cut', axis: 'Cut axis', pos: 'Cut position', dims: 'Dimensions', rotate: 'Auto-rotate', floor: 'Pedestal',
+      iso: 'Perspective', front: 'Side', top: 'Top', end: 'End',
+    },
+    load: {
+      kg: 'Load on the deck', pos: 'Load position', bracing: 'Top bracing (+3.7 g)', exag: 'Deflection boost', exagNote: 'Deflection is magnified {n}× on screen',
+      mass: 'Bridge mass', defl: 'Deflection under load', sigma: 'Member stress', sigmaPeak: 'Peak at joints (Kt≈1.43)',
+      meter: 'Safety margin', safe: 'Within the safe range', caution: 'At the limit — buckling possible', fail: 'Failure',
+      short: 'safe short-term', failure: 'failure', linear: 'linear buckling',
+      heldAt: 'Capacity at this position: ×{f}',
+      note: 'The 49 / 22 / 15 kg midspan capacities come from the project FEA. Scaling to load position and the stress peaks are model estimates.',
+      try15: 'Video test: 15 kg',
+    },
+    print: {
+      on: 'Show printing', play: 'Print', pause: 'Pause', progress: 'Print height', layer: 'Layer', height: 'Height', mass: 'Material laid down',
+      note: '0.2 mm layers. Mass follows the STL cross-section area, scaled to the real 50 g.',
+    },
+    share: { shot: 'PNG screenshot', link: 'Link to this view', copied: 'Link copied', reset: 'Reset everything', stl: 'STL', step: 'STEP', mf: '3MF', files: 'Source CAD files' },
+  },
+  {
+    title: 'Студия',
+    webgl: 'Көпірді 3D-да айналдыру үшін WebGL қолдайтын браузерде ашыңыз. Төменде нақты модельдің суреті.',
+    loadError: '3D-модель жүктелмеді. Байланысты тексеріп, бетті жаңартыңыз.',
+    hint: 'Сүйреу — айналдыру · дөңгелек — масштаб · оң батырма — жылжыту',
+    sec: { look: 'Сыртқы түрі', view: 'Көрініс және қима', load: 'Жүктеме', print: 'Қабат-қабатымен басып шығару', share: 'Файлдар мен сілтеме' },
+    look: {
+      color: 'Модель түсі', custom: 'Өз түсің', finish: 'Беті', env: 'Орта', hue: 'Кемпірқосақ циклі',
+      paint: 'Бояу', parts: 'Бөлшек түстері',
+    },
+    colors: {
+      black: 'Қара (басылғандай)', graphite: 'Графит', white: 'Ақ', orange: 'Қызғылт сары', cyan: 'Көгілдір', red: 'Қызыл',
+      green: 'Жасыл', yellow: 'Сары', purple: 'Күлгін', pink: 'Қызғылт', silver: 'Күміс', gold: 'Алтын',
+    },
+    finish: { matte: 'Күңгірт', satin: 'Атлас', gloss: 'Жылтыр', metal: 'Металл', glass: 'Шыны', glow: 'Жарқырау', print: 'Басу қабаттары' },
+    env: { studio: 'Студия', sunset: 'Күн батуы', neon: 'Неон', day: 'Күндіз', night: 'Түн' },
+    paint: { plain: 'Біртекті', part: 'Бөлшектер бойынша', stress: 'Кернеу' },
+    part: { topChord: 'Жоғарғы белдеу', bottomChord: 'Төменгі белдеу', diagonal: 'Тіреуіштер', topBeam: 'Жоғарғы көлденеңдер', bottomBeam: 'Төменгі көлденеңдер', loadRib: 'Жүк қабырғалары' },
+    view: {
+      mode: 'Режим', solid: 'Тұтас', wire: 'Тор', xray: 'Рентген', blueprint: 'Сызба',
+      explode: 'Бөлшектеп көрсету', cut: 'Қима', axis: 'Қима осі', pos: 'Қима орны', dims: 'Өлшемдер', rotate: 'Автоайналу', floor: 'Тұғыр',
+      iso: 'Көлемді', front: 'Бүйірден', top: 'Жоғарыдан', end: 'Шетінен',
+    },
+    load: {
+      kg: 'Төсемдегі жүк', pos: 'Жүк орны', bracing: 'Жоғарғы байланыстар (+3,7 г)', exag: 'Иілуді үлкейту', exagNote: 'Экрандағы иілу {n} есе үлкейтілген',
+      mass: 'Көпір массасы', defl: 'Жүк астындағы иілу', sigma: 'Өзектегі кернеу', sigmaPeak: 'Түйіндердегі шың (Kt≈1,43)',
+      meter: 'Беріктік қоры', safe: 'Қауіпсіз шекте', caution: 'Шекте — орнықтылық жоғалуы мүмкін', fail: 'Бұзылу',
+      short: 'қысқа мерзімге қауіпсіз', failure: 'бұзылу', linear: 'сызықтық бүгілу',
+      heldAt: 'Осы орындағы көтергіштік: ×{f}',
+      note: 'Ортасындағы 49 / 22 / 15 кг көтергіштік — жобаның FEA нәтижесі. Жүк орнына есептеу мен кернеу шыңдары — модель бағасы.',
+      try15: 'Бейнедегі сынақ: 15 кг',
+    },
+    print: {
+      on: 'Басуды көрсету', play: 'Басу', pause: 'Тоқтату', progress: 'Басу биіктігі', layer: 'Қабат', height: 'Биіктік', mass: 'Төселген материал',
+      note: 'Қабат 0,2 мм. Масса STL қимасының ауданымен есептеліп, нақты 50 г-ға келтірілген.',
+    },
+    share: { shot: 'PNG скриншот', link: 'Осы көріністің сілтемесі', copied: 'Сілтеме көшірілді', reset: 'Барлығын тастау', stl: 'STL', step: 'STEP', mf: '3MF', files: 'CAD бастапқы файлдары' },
+  },
+);

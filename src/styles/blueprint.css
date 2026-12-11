@@ -1,0 +1,36 @@
+/* Blueprint page: the drawing sheet on a desk, toolbar, side panels, print. */
+.bp-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.bp-tools { display: flex; gap: 8px; }
+.bp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+@media (max-width: 1000px) { .bp-layout { grid-template-columns: minmax(0, 1fr); } }
+.bp-stage-wrap { min-width: 0; }
+.bp-stage {
+  position: relative; margin-inline: auto; overflow: hidden; border-radius: var(--radius-l);
+  border: 1px solid var(--line-strong); cursor: grab; touch-action: pan-y pinch-zoom;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  transition: aspect-ratio 0.55s var(--ease), background 0.3s;
+  user-select: none;
+}
+.bp-stage:active { cursor: grabbing; }
+.bp-stage:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.bp-paper { background: #14171d radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0) 0 0 / 18px 18px; }
+.bp-blueprint { background: #0a2f5c; }
+.bp-svg { display: block; width: 100%; height: 100%; }
+.bp-hint { margin: 10px 4px 0; text-align: center; }
+.bp-side { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 14px; position: sticky; top: calc(var(--header-h) + 18px); }
+@media (max-width: 1000px) { .bp-side { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+.bp-gap { margin-top: 14px; }
+.bp-side .switch { padding: 6px 0; }
+.bp-exports { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.bp-exports .btn { min-width: 0; padding-inline: 10px; }
+.bp-exports .btn { justify-content: center; }
+.bp-cap { caption-side: top; text-align: left; padding: 14px 12px 8px; font: 600 0.72rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-mute); }
+.bp-info table td:nth-child(2) { white-space: nowrap; }
+.bp-read { display: grid; gap: 4px; align-content: start; }
+.bp-read h3 { margin: 0 0 6px; }
+.bp-read h4 { margin: 14px 0 4px; font-size: 0.95rem; color: var(--text); }
+.bp-read p { margin: 0; font-size: 0.9rem; }
+
+@media print {
+  body.print-mode > .print-a3 svg { display: block; width: 100%; height: auto; }
+}
